@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>设备清单维护 · 智慧工地 · x5 · 坪上抽水蓄能电站</title>
+<title>设备清单维护 · 智慧工地 · x6 · 坪上抽水蓄能电站</title>
 <style>
 :root{
  --blue:#1460ff;--ink:#1b2c48;--text:#384b68;--muted:#657793;--line:#e5ebf4;--stroke:#cedbf2;--soft:#f5f8fd;--green:#09845f;--red:#cf3d3d;
@@ -191,7 +191,7 @@ content:"";display:block;width:11px;height:11px;margin-left:3px;flex:none;transf
 .filterGrid{display:grid;align-items:center;grid-template-columns:minmax(162px,1fr) minmax(190px,1.14fr) minmax(218px,1.45fr) auto;gap:12px 16px}
 .filterGrid>label:not(.search){display:flex;align-items:center;gap:10px;white-space:nowrap}
 .filterGrid label>span{flex:none}
-#moreFilters{grid-template-columns:clamp(350px,41%,480px) minmax(210px,340px)}
+#moreFilters{grid-template-columns:minmax(0,clamp(350px,41%,480px))}
 #expandFilters .ic,.rowMore .ic{width:14px}
 #expandFilters[aria-expanded=true] svg{transform:rotate(180deg)}
 .toolbar{min-height:68px;gap:12px;flex:none}
@@ -370,7 +370,6 @@ dialog:focus{outline:none}
  .filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .filterGrid .actions{justify-content:flex-end}
  .filterGrid .search{grid-column:1}
- #moreFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
  .toolbar{flex-wrap:wrap;gap:6px;padding-block:10px}
  .toolbar>.line{flex:1 0 198px}
  .mast{padding-inline:16px;gap:12px}
@@ -405,7 +404,7 @@ dialog:focus{outline:none}
  #about span,.mast-tools .avatar,.hideNarrow,#guide span{display:none}
  .mast #role{font-size:12px;padding:0 3px;height:30px}
  .current-tab{font-size:14px}
- .filterGrid,.filterGrid#moreFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .filterGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .filterGrid>label:not(.search){display:grid;gap:4px}
  .filterGrid .search,.filterGrid>.actions{grid-column:1/-1}
  #filterSubmit{margin-left:auto}
@@ -589,7 +588,7 @@ dialog:focus{outline:none}
  .org-modes{gap:10px}
 }
 @container (max-width:790px){
- #moreFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #moreFilters{grid-template-columns:minmax(0,1fr)}
  .run-line #runtimeHint{flex:0 0 100%}
 }
 @container (max-width:460px){
@@ -641,6 +640,15 @@ dialog:focus{outline:none}
 .catalog-choice mark{color:#1358e6;background:#e1edff;border-radius:2px;padding:0}
 .catalog-empty{padding:22px 10px;text-align:center;font-size:13px;color:var(--muted)}
 .catalog-empty .link{margin-left:8px;font-size:13px}
+/* 在目录选择面板里复用左侧设备目录树的图标、缩进及行状态。 */
+.directory-trigger .catalog-value{white-space:normal;overflow-wrap:anywhere;line-height:20px}
+.directory-popup{--primary:var(--blue);--frame:#c6d6fa}
+.directory-popup .dir-search input{height:36px;font-size:13px}
+.directory-popup .tree-node{user-select:none}
+.directory-popup .tree-node.keyed{box-shadow:inset 0 0 0 1px #92b6ff}
+.directory-popup .tree-caret:hover{color:var(--blue)}
+.directory-popup mark{color:#1358e6;background:#e1edff;border-radius:2px}
+.directory-popup .tree-node .scope-button{line-height:1.55}
 @container (max-width:900px){
  .catalog-filters .catalog-trigger .catalog-value{font-size:13px}
 }
@@ -729,14 +737,13 @@ dialog:focus{outline:none}
    </div>
    <div class="filterGrid catalog-filters">
     <label for="typeFilter"><span>设备类型</span><button id="typeFilter" class="control catalog-trigger" type="button" value="root" aria-expanded="false" aria-haspopup="tree">全部设备</button></label>
-    <label class="search"><i data-i="search"></i><input class="control" type="search" id="keyword" maxlength="100" aria-label="搜索设备" placeholder="名称、编号、识别号或位置"></label>
+    <label class="search"><i data-i="search"></i><input class="control" type="search" id="keyword" maxlength="100" aria-label="搜索设备" placeholder="名称、编号、设备识别号或位置"></label>
     <div class="actions"><button class="primary" id="filterSubmit"><i data-i="search"></i>查询</button>
     <button type="button" id="reset" class="btn"><i data-i="reset"></i>重置</button>
     <button type="button" class="link" id="expandFilters" aria-expanded="false" aria-controls="moreFilters">更多筛选<i data-i="down"></i></button></div>
    </div>
    <div class="filterGrid" id="moreFilters" hidden>
     <label><span>所属单位</span><button id="unitFilter" class="control org-trigger" type="button" aria-haspopup="dialog" value="">全部单位</button></label>
-    <label><span>数据来源</span><select id="sourceFilter" class="control"></select></label>
    </div>
   </form>
   <div class="spread toolbar">
@@ -992,7 +999,7 @@ document.addEventListener('focusin',e=>{if(menuOwner&&!e.target.closest('#menu')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOwner){let b=menuOwner;closeMenu();b.focus()}});
 addEventListener('resize',closeMenu);document.addEventListener('scroll',e=>{if(e.target!==$('#menu'))closeMenu()},true);
 
-// 目录节点仅表达分类。实际位置、运行快照和台账启用状态分别记录。
+// 台账只保存目录键。所在区域随目录层级变化，具体位置与通信快照独立记录。
 const TYPES=Object.keys(CATALOG), MODELS=Object.assign({},...Object.values(CATALOG));
 // 与 x58 智慧工地预警的人员管理单位目录同序，示例中各单位均在场。
 const ORGANIZATIONS = [
@@ -1011,11 +1018,16 @@ const UNITS=ORGANIZATIONS.map(o=>o.name);
 const ownerLabel=t=>t==='视频监控'?'所属机构':'所属单位';
 const unitList=names=>UNITS.filter(name=>names.includes(name));
 const splitUnits=value=>[...new Set(value.split(/[、,，;；\r\n]/).map(x=>x.trim()).filter(Boolean))];
-const SOURCES=['手工登记','定位系统','视频监控','环境监测','门禁系统','应急广播','智能排水','智能灌浆'];
 const MARKS=[['pin','#316be0','#eaf1ff'],['cam','#7655ce','#f0ecff'],['cloud','#138782','#e4f7f3'],['gate','#3478bd','#e7f4ff'],['sound','#c0752a','#fff2df'],['drop','#2085bc','#e2f5ff'],['grout','#596dc1','#eaeffd']];
 const MOBILE={GAS:'移动监测',PORT:'移动摄像',GC:'灌浆记录仪',NCG:'灌浆记录仪'};
 const posLabel=m=>MOBILE[m]?'最后布设点':'安装位置';
 const typeOf=m=>TYPES.find(t=>Object.hasOwn(CATALOG[t],m));
+// 由标准设备名称所属的分类确定接入系统，无需用户选择。
+const accessSystems={
+  '人员/车辆定位':'定位系统','视频监控':'视频监控','施工环境监控':'环境监测',
+  '门禁管理':'门禁系统','应急广播':'应急广播','智能排水':'智能排水','智能灌浆':'智能灌浆'
+};
+const systemFor=model=>accessSystems[typeOf(model)]||'';
 const modelPairs=t=>Object.entries(CATALOG[t]||MODELS);
 const snapshot='2026-12-13 10:30:00';
 const admin=()=>$('#role').value==='admin';
@@ -1050,7 +1062,7 @@ function initialState(){
  const dirs=[],rows=[],logs=[];
  function branch(parent,name){
   let found=dirs.find(x=>x.parent===parent&&x.name===name);
-  if(!found){found={key:name==='未分类设备'?'free':'d'+dirs.length,parent,name};dirs.push(found)}
+  if(!found){found={key:name==='未分类设备'?'free':parent==='root'&&name==='移动设备'?'mobile':'d'+dirs.length,parent,name};dirs.push(found)}
   return found.key;
  }
  for(const name of ['地下洞室群','上水库','下水库','输水系统','营地及出入口','移动设备','未分类设备'])branch('root',name);
@@ -1058,9 +1070,9 @@ function initialState(){
   const t=typeOf(model),n=TYPES.indexOf(t),uid='sample'+i;
   const parent=branch('root',MOBILE[model]?'移动设备':area);
   const dir=branch(parent,MOBILE[model]||pos.split(' · ')[0]);
-  const unit=[UNITS[[1,0,3,4,6,1,3][n]]],source=SOURCES[n+1];
+  const unit=[UNITS[[1,0,3,4,6,1,3][n]]],source=systemFor(model);
   let attrs=([[no,area],['安全巡查','50'],[model==='GAS'?'氧气、一氧化碳、甲烷':'PM2.5、PM10、噪声','60'],['双向',no],[area,no],[pos.split(' · ')[1]||area,no],[area,'']])[n];
-  rows.push({uid,no,model,alias:'',dir,pos,area,source,ref:'PS-'+no,unit,visible:unitList([...unit,UNITS[0],UNITS[1]]),enabled:true,seen:time?'2026-12-13 '+time:'',coord:'',height:'',datum:'',date:'',photos:[],memo:'',attrs,located:MOBILE[model]?'2026-12-13 '+time:'',updated:'2026-12-13 07:00:00'});
+  rows.push({uid,no,model,alias:'',dir,pos,source,ref:'PS-'+no,unit,visible:unitList([...unit,UNITS[0],UNITS[1]]),enabled:true,seen:time?'2026-12-13 '+time:'',coord:'',height:'',datum:'',date:'',photos:[],memo:'',attrs,located:MOBILE[model]?'2026-12-13 '+time:'',updated:'2026-12-13 07:00:00'});
  });
  logs.push({ts:'2026-12-13 07:00:00',actor:'示例数据',action:'初始化台账',note:'载入 '+rows.length+' 台（套）示例设备及配套目录。',target:''});
  return {dirs,rows,logs,revision:0};
@@ -1075,6 +1087,10 @@ function chain(key,ds=state.dirs){
  return a;
 }
 const path=(key,ds=state.dirs)=>key==='root'?'全部设备':chain(key,ds).map(o=>o.name).join(' / ');
+function areaOf(dir){
+ const top=chain(dir)[0];
+ return !top||top.key==='free'||top.key==='mobile'||top.name==='移动设备'?'':top.name;
+}
 function subtree(key,ds=state.dirs){
  const keys=new Set([key]);for(let k of keys)for(let c of children(k,ds))keys.add(c.key);return keys;
 }
@@ -1095,12 +1111,15 @@ async function initialize(){
    req.onsuccess=()=>{
     db=req.result;
     const table=db.transaction('registry').objectStore('registry');
-    const get=table.get('x5');
+    const get=table.get('x6');
     get.onerror=reject;
     get.onsuccess=()=>resolve(get.result||null);
    };
   });
-  if(stored)state=stored;
+  if(stored){
+   state=stored;
+   for(const row of state.rows)row.source=systemFor(row.model);
+  }
  }catch{
   db=null;$('#storeTip').textContent='本地存储不可用，刷新后更改将丢失';
  }
@@ -1118,9 +1137,9 @@ async function change(edit,after){
    let conflict=false;
    tr.oncomplete=resolve;
    tr.onabort=()=>reject(Error(conflict?'另一个窗口已修改台账，请刷新页面后重试。':'本地保存失败，请检查浏览器存储空间或减少照片。'));
-   const read=table.get('x5');read.onsuccess=()=>{
+   const read=table.get('x6');read.onsuccess=()=>{
     if((read.result?.revision||0)!==state.revision){conflict=true;tr.abort();return}
-    table.put(next,'x5');
+    table.put(next,'x6');
    };
   });
   state=next;after?.();render();
@@ -1230,7 +1249,7 @@ function directoryForm(parent,item,moving=false){
  modal(label,`<div class="formGrid one">
   <div class="field req"><label for="parentDir">上级目录</label><div><select class="control" id="parentDir">${dirOptions(parent,k,true)}</select></div></div>
   <div class="field req"><label for="dirName">目录名称</label><div><input id="dirName" class="control" maxlength="32" value="${esc(item?.name)}" placeholder="请输入名称，最多 32 个字" ${moving?'readonly':'autofocus'}></div></div>
-  ${item?'<div class="memo">调整后，子目录及所属设备随目录一起移动，现场位置保持不变。</div>':''}
+  ${item?'<div class="memo">设备的所在区域随一级目录更新，安装位置和坐标保持不变。</div>':''}
  </div>`,{width:528,cancel:'取消',save:'保存',accept:async d=>{
   const name=$('#dirName',d).value.trim(),p=$('#parentDir',d).value;
   if(!name||/[\\\/]/.test(name))return d.fail('请输入有效的目录名称，不能含斜杠。',$('#dirName',d));
@@ -1335,9 +1354,20 @@ function chooseUnits({label,current,locked=[],required=false,commit}){
 }
 function setUnitFilter(names){paintUnitButton($('#unitFilter'),names,'全部单位')}
 
-// 共用左侧设备分类目录。筛选允许选择整个分支，登记只保存具体的设备名称。
-function paintCatalog(button,key){
- const value=key?path(key,catalogDirs):'请选择设备名称';
+// 目录及设备名称共用单选树。只有设备名称限制为末级节点。
+function directoryButton(id,key=''){
+ return `<button type="button" class="control catalog-trigger directory-trigger" id="${id}" value="${esc(key)}" aria-haspopup="tree" aria-expanded="false"></button>`;
+}
+function attachDirectory(d,id){
+ const button=$('#'+id,d);
+ paintCatalog(button,button.value,state.dirs);
+ button.onclick=()=>openCatalog(button,{directory:true,onPick:()=>{
+  d.dirty=true;
+  if(button.hasAttribute('aria-invalid')){button.removeAttribute('aria-invalid');$('.failure',d).hidden=true}
+ }});
+}
+function paintCatalog(button,key,ds=catalogDirs){
+ const value=key?path(key,ds):ds===catalogDirs?'请选择设备名称':button.id==='targetDir'?'请选择目标目录':'请选择所属目录';
  button.value=key;button.title=value;
  button.classList.toggle('placeholder',!key);
  button.innerHTML=`<span class="catalog-value">${esc(value)}</span>${ic('down')}`;
@@ -1349,24 +1379,25 @@ function revealCatalogSelection(){
  if(active.top<box.top||active.bottom>box.bottom)row.scrollIntoView({block:'nearest'});
 }
 let catalogPicker=null;
-function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
+function openCatalog(button,{directory=false,leafOnly=false,initialKey='',onPick}){
  if(catalogPicker){
   const same=catalogPicker.button===button;
   catalogPicker.close();if(same)return;
  }
  closeMenu();
  const panel=document.createElement('div'),dialog=button.closest('dialog');
- panel.className='catalog-popup';panel.id='catalogPopup';
- const title=leafOnly?'选择设备名称':'筛选设备类型';
+ panel.className=directory?'catalog-popup directory-popup':'catalog-popup';panel.id='catalogPopup';
+ const title=directory?(button.id==='targetDir'?'选择目标目录':'选择所属目录'):leafOnly?'选择设备名称':'筛选设备类型';
+ const prompt=directory?'搜索设备目录':'搜索设备类型或名称';
  panel.innerHTML=`<div class="catalog-search"><label class="dir-search">${ic('search')}
-  <input type="search" id="catalogSearch" role="combobox" aria-label="搜索设备类型或名称" placeholder="搜索设备类型或名称" autocomplete="off" maxlength="80"
+  <input type="search" id="catalogSearch" role="combobox" aria-label="${prompt}" placeholder="${prompt}" autocomplete="off" maxlength="80"
     aria-expanded="true" aria-haspopup="tree" aria-controls="catalogOptions" aria-autocomplete="list"></label></div>
   <div class="catalog-choices" id="catalogOptions" role="tree" aria-label="${title}"></div>`;
  (dialog||document.body).append(panel);
  const search=$('#catalogSearch',panel),list=$('#catalogOptions',panel);
- const groups=children('root',catalogDirs),selected=button.value;
- const preferred=chain(selected||initialKey,catalogDirs)[0]?.key;
- const opened=new Set(preferred?[preferred]:groups.slice(0,2).map(g=>g.key));
+ const ds=directory?state.dirs:catalogDirs,groups=children('root',ds),selected=button.value;
+ const preferred=chain(selected||initialKey,ds)[0]?.key;
+ const opened=directory?openBranches(ds):new Set(preferred?[preferred]:groups.slice(0,2).map(g=>g.key));
  const resultsOpen=new Set();
  const controller=new AbortController(),signal=controller.signal;
  let active='',query='';
@@ -1377,7 +1408,7 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
   Object.assign(panel.style,{
    width:width+'px',left:Math.max(8,Math.min(b.left,innerWidth-8-width))+'px',
    top:up?'auto':b.bottom+4+'px',bottom:up?innerHeight-b.top+4+'px':'auto',
-   maxHeight:Math.min(558,up?above:below)+'px'
+   maxHeight:Math.min(directory?410:558,up?above:below)+'px'
   });
  }
  function close(focus=false){
@@ -1389,7 +1420,7 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
  catalogPicker={button,close};
  button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',list.id);
  const matches=name=>norm(name).includes(query);
- const rows=()=>$$('.catalog-choice',list);
+ const rows=()=>$$('[role=treeitem]',list);
  const branches=()=>query?resultsOpen:opened;
  function highlight(name){
   const start=query?norm(name).indexOf(query):-1;
@@ -1407,6 +1438,22 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
    ${toggle}<span class="catalog-icon">${kind==='leaf'?treeIcons.file:treeIcons.folder}</span>
    <span class="catalog-label ${branch?'catalog-branch':''}">${highlight(name)}</span>${check}</div>`;
  }
+ // 匹配时保留完整上级路径，匹配父目录时展示全部下级。箭头只展开，名称可直接选择。
+ function directoryRows(group,level=1,parentMatch=false){
+  const {key,name}=group,items=children(key,ds),branch=items.length>0;
+  const hit=parentMatch||matches(name),open=branch&&branches().has(key);
+  const sub=branch&&(open||!hit)?items.map(c=>directoryRows(c,level+1,hit)).join(''):'';
+  if(!hit&&!sub)return '';
+  const chosen=key===selected;
+  const toggle=branch?`<span aria-hidden="true" class="tree-caret ${open?'expanded':''}" title="${open?'收起':'展开'}"></span>`:'';
+  const attrs=branch?`aria-expanded="${open}" aria-owns="catalog-group-${esc(key)}"`:'';
+  const node=`<div class="tree-node tree-line ${chosen?'active selected':''}" role="treeitem" id="catalog-row-${esc(key)}"
+   data-key="${esc(key)}" data-kind="${branch?'group':'leaf'}" aria-level="${level}" aria-selected="${chosen}"
+   aria-label="${esc(name)}" ${attrs} title="${esc(path(key,ds))}">
+   ${toggle}<span class="scope-button"><span class="branch-title">${branch?treeIcons.folder:treeIcons.file}<span class="tree-name">${highlight(name)}</span></span></span>
+  </div>`;
+  return node+(branch?`<div class="tree-children" role="group" id="catalog-group-${esc(key)}">${open?sub:''}</div>`:'');
+ }
  function focusRow(key,keyboard=false,scroll=false){
   const items=rows(),node=items.find(el=>el.dataset.key===key);
   active=node?.dataset.key||'';
@@ -1416,14 +1463,18 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
   if(scroll)node.scrollIntoView({block:'nearest'});
  }
  function draw(focusKey='',keyboard=false){
-  let html=!leafOnly&&matches('全部设备')?row({key:'root',name:'全部设备'},'all'):'';
-  for(const group of groups){
-   const items=children(group.key,catalogDirs).filter(c=>matches(group.name)||matches(c.name));
-   if(!items.length)continue;
-   html+=row(group,'group');
-   html+=`<div role="group" id="catalog-group-${group.key}">${branches().has(group.key)?items.map(item=>row(item,'leaf')).join(''):''}</div>`;
+  let html='';
+  if(directory)html=groups.map(g=>directoryRows(g)).join('');
+  else{
+   html=!leafOnly&&matches('全部设备')?row({key:'root',name:'全部设备'},'all'):'';
+   for(const group of groups){
+    const items=children(group.key,catalogDirs).filter(c=>matches(group.name)||matches(c.name));
+    if(!items.length)continue;
+    html+=row(group,'group');
+    html+=`<div role="group" id="catalog-group-${group.key}">${branches().has(group.key)?items.map(item=>row(item,'leaf')).join(''):''}</div>`;
+   }
   }
-  list.innerHTML=html||'<div class="catalog-empty" role="status">未找到匹配的设备<button type="button" class="link" data-clear>清空搜索</button></div>';
+  list.innerHTML=html||'<div class="catalog-empty" role="status">未找到匹配的'+(directory?'目录':'设备')+'<button type="button" class="link" data-clear>清空搜索</button></div>';
   if(query&&!focusKey){
    const item=rows().find(el=>(!leafOnly||el.dataset.kind==='leaf')&&matches(el.getAttribute('aria-label')))||rows().find(el=>el.dataset.kind==='leaf');
    focusKey=item?.dataset.key||'';
@@ -1440,21 +1491,21 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
   if(branch&&(leafOnly||caret)){toggle(key,keyboard);return}
   if(leafOnly&&!Object.hasOwn(MODELS,key))return;
   close(true);
-  if(key===selected&&leafOnly)return;
-  paintCatalog(button,key);onPick(key);
+  if(key===selected&&(leafOnly||directory))return;
+  paintCatalog(button,key,ds);onPick(key);
  }
  function filter(){
   query=norm(search.value);resultsOpen.clear();
-  if(query)for(const group of groups)resultsOpen.add(group.key);
+  if(query)for(const key of openBranches(ds))resultsOpen.add(key);
   list.scrollTop=0;draw(query?'':selected||preferred);
  }
  search.oninput=e=>{e.stopPropagation();filter()};
  search.onchange=e=>e.stopPropagation();
  list.onclick=e=>{
   if(e.target.closest('[data-clear]')){search.value='';filter();search.focus();return}
-  choose(e.target.closest('.catalog-choice'),!!e.target.closest('.tree-caret'));
+  choose(e.target.closest('[role=treeitem]'),!!e.target.closest('.tree-caret'));
  };
- list.onpointerdown=e=>{if(e.target.closest('.catalog-choice'))e.preventDefault()};
+ list.onpointerdown=e=>{if(e.target.closest('[role=treeitem]'))e.preventDefault()};
  panel.addEventListener('keydown',e=>{
   if(e.isComposing||e.keyCode===229)return;
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);return}
@@ -1470,10 +1521,12 @@ function openCatalog(button,{leafOnly=false,initialKey='',onPick}){
   }else if(!search.value&&node&&['ArrowLeft','ArrowRight'].includes(e.key)){
    e.preventDefault();
    const right=e.key==='ArrowRight';
-   if(node.dataset.kind==='group'){
-    if(branches().has(active)!==right)toggle(active,true);
-    else if(right&&items[i+1])focusRow(items[i+1].dataset.key,true,true);
-   }else if(!right&&node.dataset.kind==='leaf')focusRow(chain(active,catalogDirs)[0].key,true,true);
+   if(node.dataset.kind==='group'&&branches().has(active)!==right)toggle(active,true);
+   else if(right&&node.dataset.kind==='group'&&items[i+1])focusRow(items[i+1].dataset.key,true,true);
+   else if(!right){
+    const parent=chain(active,ds).at(-2);
+    if(parent)focusRow(parent.key,true,true);
+   }
   }
  });
  const outside=e=>{if(!panel.contains(e.target)&&!button.contains(e.target))close()};
@@ -1498,7 +1551,6 @@ $('#typeFilter').onclick=()=>openCatalog($('#typeFilter'),{onPick:key=>{
 }});
 setUnitFilter([]);
 $('#unitFilter').onclick=()=>chooseUnits({label:'所属单位',current:splitUnits($('#unitFilter').value),commit:names=>{setUnitFilter(names);applyFilters()}});
-$('#sourceFilter').innerHTML=choices(SOURCES,'','全部来源');
 function render(){
  drawTree();drawRows();const ro=!admin();
  for(const s of ['#create','#batch','#import','#audit'])$(s).hidden=ro;
@@ -1515,14 +1567,13 @@ function applyFilters(){
 }
 $('#queryForm').onsubmit=e=>{e.preventDefault();applyFilters()};
 $('#keyword').oninput=e=>{if(!e.target.value)applyFilters()};
-$('#sourceFilter').onchange=applyFilters;
 $('#reset').onclick=$('#clearAll').onclick=()=>resetFilters(true);
 $('#expandFilters').onclick=e=>{
  const more=$('#moreFilters');more.hidden=!more.hidden;e.currentTarget.setAttribute('aria-expanded',!more.hidden);
  e.currentTarget.firstChild.textContent=more.hidden?'更多筛选':'收起筛选';updateBadge();
 };
 function updateBadge(){
- const n=$$('#moreFilters select,#unitFilter').filter(el=>el.value).length;
+ const n=$('#unitFilter').value?1:0;
  $('#expandFilters').firstChild.textContent=$('#moreFilters').hidden?'更多筛选'+(n?' ('+n+')':''):'收起筛选';
 }
 // 上排确定设备范围，切换时回到该范围的全部设备。下排只在所选范围内筛选。
@@ -1561,12 +1612,12 @@ $$('[data-sort]').forEach(b=>{
  b.onclick=()=>{let k=b.dataset.sort;direction=order===k?-direction:1;order=k;page=1;drawRows();$('#grid').scrollTop=0};
 });
 function drawRows(){
- const u=$('#unitFilter').value,source=$('#sourceFilter').value;
+ const u=$('#unitFilter').value;
  const selectedKey=$('#typeFilter').value;
  const allowed=selectedKey==='root'?null:subtree(selectedKey,catalogDirs);
  const unitScope=splitUnits(u);
- const base=inScope().filter(r=>(!allowed||allowed.has(r.model))&&(!unitScope.length||r.unit.some(name=>unitScope.includes(name)))&&(!source||source===r.source)&&
-   (!keyword||norm([r.no,r.ref,r.alias,r.pos,r.area,MODELS[r.model],path(r.dir)].join(' ')).includes(keyword)));
+ const base=inScope().filter(r=>(!allowed||allowed.has(r.model))&&(!unitScope.length||r.unit.some(name=>unitScope.includes(name)))&&
+   (!keyword||norm([r.no,r.ref,r.alias,r.pos,MODELS[r.model],path(r.dir)].join(' ')).includes(keyword)));
  filtered=filterByStatus(base);
  const available=new Set(filtered.map(r=>r.uid));for(let k of picked)if(!available.has(k))picked.delete(k);
  const sortValue=r=>order==='type'?typeOf(r.model):order==='state'?String(['offline','pending','online','disabled'].indexOf(runState(r))):r.no;
@@ -1580,7 +1631,7 @@ function drawRows(){
  $('#total').textContent=`共 ${n} 台（套）`;$('#scopeText').title=$('#scopeText').textContent=scope==='root'?'':path(scope,treeData());
  $('#noResult').hidden=!!n;
  $('#rows').innerHTML=slice.map((r,i)=>{
-  const t=typeOf(r.model),label=MODELS[r.model],loc=(r.area?r.area+' · ':'')+posLabel(r.model);
+  const t=typeOf(r.model),label=MODELS[r.model],area=areaOf(r.dir),loc=(area?area+' · ':'')+posLabel(r.model);
   return `<tr data-id="${r.uid}" class="${picked.has(r.uid)?'chosen':''}">
    <td><input type="checkbox" aria-label="选择 ${esc(r.no)}" ${picked.has(r.uid)?'checked':''}></td><td>${start+i+1}</td>
    <td class="left"><span class="type-cell">${mark(t)}${t}</span></td>
@@ -1689,7 +1740,7 @@ function coords(v){
 function checkPosition(r){
  if(!r.dir||!state.dirs.some(x=>x.key===r.dir))return ['dir','请选择有效的所属目录。'];
  if(!r.pos&&!MOBILE[r.model])return ['pos','请填写安装位置。'];
- if(r.pos.length>100||r.area.length>50)return ['pos','位置最多 100 个字，区域最多 50 个字。'];
+ if(r.pos.length>100)return ['pos','位置最多 100 个字。'];
  if(!coords(r.coord))return ['coord','请输入经度、纬度，用逗号分隔。经度范围为 ±180，纬度范围为 ±90。'];
  if(r.height&&!/^-?\d{1,5}(\.\d{1,3})?$/.test(r.height))return ['height','高程请填写数值，最多保留 3 位小数。'];
  if(!!r.height!==!!r.datum||(r.datum&&!datums.includes(r.datum)))return [r.height?'datum':'height','高程与高程类型须同时填写。'];
@@ -1702,9 +1753,8 @@ function checkRecord(r,others){
  if(!typeOf(r.model))return ['model','请按设备类型选择标准设备名称。'];
  if(!r.no||r.no.length>50||/[\s\\\/<>]/.test(r.no))return ['no','请填写项目内唯一的设备编号，最多 50 个字符，不含空格、斜杠或尖括号。'];
  if(others.some(x=>x.uid!==r.uid&&norm(x.no)===norm(r.no)))return ['no','设备编号已存在，请核对。'];
- if(!SOURCES.includes(r.source))return ['source','请选择有效的数据来源。'];
- if(!r.ref&&r.source!==SOURCES[0])return ['ref','选择来源系统后，请填写该系统中的识别号。'];
- if(r.ref&&(r.ref.length>80||others.some(x=>x.uid!==r.uid&&keyId(x)===keyId(r))))return ['ref','识别号超过 80 个字符或在同一来源内重复。'];
+ if(r.ref.length>80)return ['ref','设备识别号最多 80 个字符。'];
+ if(r.ref&&others.some(x=>x.uid!==r.uid&&keyId(x)===keyId(r)))return ['ref','该接入系统内已有相同的设备识别号，请核对。'];
  const ownerName=ownerLabel(typeOf(r.model));
  for(const [key,label] of [['unit',ownerName],['visible','可见单位']]){
   if(!Array.isArray(r[key])||!r[key].length)return [key,'请至少选择一家'+label+'。'];
@@ -1724,8 +1774,7 @@ function checkRecord(r,others){
  return checkPosition(r);
 }
 function positionFields(r,moving=false){
- return field(moving?'目标目录':'所属目录','dir',select('dir',dirOptions(r.dir)),true)+
- field('所在区域','area',input('area',r.area,'如 地下洞室群',50))+
+ return field(moving?'目标目录':'所属目录','dir',directoryButton('dir',r.dir),true,true)+
  field(posLabel(r.model),'pos',input('pos',r.pos,'如 进厂交通洞 · 0+320 左侧',100),!MOBILE[r.model])+
  (MOBILE[r.model]?field('位置时间','located',input('located',r.located?.replace(' ','T'),'','32','datetime-local').replace('class="control"','class="control" step="1"')):'')+
  field('点位坐标','coord',`<div class="line">${input('coord',r.coord,'经度,纬度',42)}${link('mapBtn','地图打点','pin','btn')}</div>`,!1,!!MOBILE[r.model])+
@@ -1734,7 +1783,7 @@ function positionFields(r,moving=false){
 }
 function readPosition(d){
  let located=get(d,'located').replace('T',' ');if(located.length===16)located+=':00';
- return {dir:get(d,'dir'),area:get(d,'area'),pos:get(d,'pos'),coord:get(d,'coord').replace('，',','),height:get(d,'height'),datum:get(d,'datum'),located};
+ return {dir:get(d,'dir'),pos:get(d,'pos'),coord:get(d,'coord').replace('，',','),height:get(d,'height'),datum:get(d,'datum'),located};
 }
 function mapPicker(parent){
  const d=modal('地图打点',`<div class="memo warn">本图仅演示选点操作，坐标为模拟值。正式点位请按现场测量结果录入。</div>
@@ -1771,10 +1820,7 @@ function mapPicker(parent){
 }
 function attachLocation(d){
  $('#mapBtn',d).onclick=()=>mapPicker(d);
- $('#dir',d).onchange=()=>{
-  const top=chain(get(d,'dir'))[0];
-  if(top&&!['移动设备','未分类设备'].includes(top.name)&&!get(d,'area'))$('#area',d).value=top.name;
- };
+ attachDirectory(d,'dir');
 }
 function renderPhotos(d,photos,editable){
  const panel=$('.pictures',d);
@@ -1803,7 +1849,7 @@ function renderPhotos(d,photos,editable){
 }
 
 function diff(old,r,photoChanged=false){
- const labels={no:'设备编号',model:'设备名称',alias:'设备别名',dir:'所属目录',area:'所在区域',pos:'位置',located:'位置时间',coord:'点位坐标',height:'高程',datum:'高程类型',unit:ownerLabel(typeOf(r.model)),visible:'可见单位',enabled:'启用状态',date:'安装日期',source:'数据来源',ref:'识别号',memo:'备注',attrs:'专属信息',seen:'最后通信'};
+ const labels={no:'设备编号',model:'设备名称',alias:'设备别名',dir:'所属目录',pos:'位置',located:'位置时间',coord:'点位坐标',height:'高程',datum:'高程类型',unit:ownerLabel(typeOf(r.model)),visible:'可见单位',enabled:'启用状态',date:'安装日期',ref:'设备识别号',memo:'备注',attrs:'专属信息',seen:'最后通信'};
  const describe=(obj,k)=>k==='dir'?path(obj.dir):k==='model'?MODELS[obj.model]:k==='enabled'?obj.enabled?'启用':'停用':Array.isArray(obj[k])?obj[k].join('、'):obj[k];
  let list=[];
  for(const [k,label] of Object.entries(labels)){
@@ -1820,16 +1866,15 @@ function editDevice(original){
  const editing=!!original,filterKey=$('#typeFilter').value;
  const initialKey=editing?original.model:filterKey;
  const type=chain(initialKey,catalogDirs)[0]?.name||'';
- const dir=mode==='area'&&scope!=='root'?scope:'free';
- const r=original?structuredClone(original):{uid:id(),model:MODELS[initialKey]?initialKey:'',dir,enabled:true,seen:'',photos:[],visible:[],unit:[],attrs:[],source:SOURCES[0],area:dir!=='free'&&chain(dir)[0].name!=='移动设备'?chain(dir)[0].name:''};
+ const dir=mode==='area'&&scope!=='root'?scope:'';
+ const r=original?structuredClone(original):{uid:id(),model:MODELS[initialKey]?initialKey:'',dir,enabled:true,seen:'',photos:[],visible:[],unit:[],attrs:[]};
  const title=editing?'编辑设备':'新增设备';
  const d=modal(title,
  section('基本信息',
  field('设备名称','model','<button id="model" class="control catalog-trigger" type="button" aria-expanded="false" aria-haspopup="tree">请选择设备名称</button>',true)+
  field('设备编号','no',input('no',r.no,'项目内唯一，例 UWB-13',50),true)+
- field('设备别名','alias',input('alias',r.alias,'如 进厂交通洞入口基站'),false,true)+
- field('数据来源','source',select('source',choices(SOURCES,r.source,null)),true)+
- field('识别号','ref',input('ref',r.ref,'来源系统中的设备标识'),r.source!==SOURCES[0]))+
+ field('设备别名','alias',input('alias',r.alias,'如 进厂交通洞入口基站'))+
+ field('设备识别号','ref',input('ref',r.ref,'选填，接入系统中的设备标识')))+
  `<section class="box" id="positionBlock"><h3>目录与位置</h3><div class="formGrid">${positionFields(r)}</div></section>
  <section class="box" id="extraBlock" hidden><h3>专属信息</h3><div class="formGrid"></div></section>`+
  section('管理信息',
@@ -1841,15 +1886,16 @@ function editDevice(original){
  field('安装照片','upload','<div class="pictures"></div>',false,true,'最多 3 张，每张不超过 2 MB，支持 JPG、PNG、WebP。')+
  field('备注','memo',`<textarea class="control" id="memo" rows="2" maxlength="300" placeholder="请输入备注，最多 300 个字">${esc(r.memo)}</textarea>`,false,true)),
  {width:1024,save:'保存',cancel:'取消',tint:true,foot:editing?'实际迁址请使用“设备迁移”，以保留迁移时间和说明。':'已启用设备首次通信前显示“未接入”，不触发离线预警。',accept:async()=>{
-  const obj={...r,...readPosition(d),model:get(d,'model'),no:get(d,'no'),alias:get(d,'alias'),ref:get(d,'ref'),source:get(d,'source'),date:get(d,'date'),enabled:$('#enabled',d).checked,memo:get(d,'memo'),attrs:[get(d,'attr0'),get(d,'attr1')],updated:stamp()};
+  const model=get(d,'model');
+  const obj={...r,...readPosition(d),model,no:get(d,'no'),alias:get(d,'alias'),ref:get(d,'ref'),source:systemFor(model),date:get(d,'date'),enabled:$('#enabled',d).checked,memo:get(d,'memo'),attrs:[get(d,'attr0'),get(d,'attr1')],updated:stamp()};
   if(!MODELS[obj.model])return d.fail('请选择具体的设备名称。',$('#model',d));
   const invalid=checkRecord(obj,state.rows);if(invalid)return d.fail(invalid[1],$('#'+invalid[0],d));
-  const changedSource=editing&&(obj.source!==original.source||norm(obj.ref)!==norm(original.ref)||obj.model!==original.model);
-  if(changedSource)obj.seen='';
+  const changedBinding=editing&&(norm(obj.ref)!==norm(original.ref)||obj.model!==original.model);
+  if(changedBinding)obj.seen='';
   const changes=editing?diff(original,obj,JSON.stringify(obj.photos)!==JSON.stringify(original.photos)):'所属目录　'+path(obj.dir);
   if(editing&&!changes){toast('设备信息未改变');return}
-  if(editing&&(changedSource||obj.enabled!==original.enabled)){
-   const message=(changedSource?'来源、识别号或设备名称发生变化，原通信快照将解除关联。':'')+
+  if(editing&&(changedBinding||obj.enabled!==original.enabled)){
+   const message=(changedBinding?'设备名称或设备识别号发生变化，原通信快照将解除关联。':'')+
     (!obj.enabled?'停用后保留档案和变更记录，不触发离线预警。':runState(obj)==='pending'?'首次通信前显示“未接入”，不触发离线预警。':'重新启用后，按最近一次通信记录判断运行状态。');
    if(!await ask('确认变更',message,'继续保存'))return false;
   }
@@ -1869,7 +1915,7 @@ function editDevice(original){
   }).join('');
  }
  function showState(){
-  const switched=editing&&(get(d,'source')!==r.source||norm(get(d,'ref'))!==norm(r.ref)||get(d,'model')!==r.model);
+  const switched=editing&&(norm(get(d,'ref'))!==norm(r.ref)||get(d,'model')!==r.model);
   const p={...r,enabled:$('#enabled',d).checked,...(switched?{seen:''}:{})};
   const tip=!p.enabled?'已停用，不判断运行状态':!p.seen?'暂无通信记录，不触发离线预警':'通信快照 · 只读';
   $('#readOnly',d).innerHTML=statusHTML(p)+'<span class="muted">'+tip+'</span>';
@@ -1888,7 +1934,6 @@ function editDevice(original){
    d.dirty=true;modelChanged();showUnits();
   }
  });
- $('#source',d).onchange=()=>{$('#ref',d).closest('.field').classList.toggle('req',get(d,'source')!==SOURCES[0]);showState()};
  $('#ref',d).oninput=showState;$$('[name=enable]',d).forEach(el=>el.onchange=showState);
  function showUnits(){
   const label=ownerLabel(typeOf(get(d,'model'))||type);
@@ -1924,9 +1969,9 @@ async function toggleDevice(r){
  }
 }
 function migrate(r){
- const newPhotos=[],old=path(r.dir)+'　'+[r.area,r.pos].filter(Boolean).join(' · ');
+ const newPhotos=[],old=path(r.dir)+'　'+(r.pos||'—');
  const d=modal('设备迁移',`<div class="memo"><strong>${esc(MODELS[r.model]+' · '+r.no)}</strong><br>原目录及位置　${esc(old)}<br>原坐标　${esc(r.coord||'—')}　　原高程　${esc(r.height?r.height+' m':'—')}</div>
- <div class="formGrid">${positionFields({dir:r.dir,model:r.model,area:r.area},true)}
+ <div class="formGrid">${positionFields({dir:r.dir,model:r.model},true)}
  ${field('迁移时间','movedAt',input('movedAt',stamp().slice(0,16).replace(' ','T'),'',20,'datetime-local'),true)}
  ${field('新位置照片','upload','<div class="pictures"></div>',false,true,'原位置照片随迁移记录保留。新位置最多 3 张，每张不超过 2 MB。')}
  ${field('迁移说明','moveNote','<textarea id="moveNote" class="control" rows="2" maxlength="200" placeholder="填写迁移原因或现场说明"></textarea>',false,true)}</div>`,
@@ -1935,11 +1980,11 @@ function migrate(r){
   if(!obj.pos)return d.fail('请填写迁移后的实际位置。',$('#pos',d));
   const bad=checkPosition(obj);if(bad)return d.fail(bad[1],$('#'+bad[0],d));
   if(!at||!validDate(at.slice(0,10))||at>stamp())return d.fail('请填写有效的迁移时间，不能晚于当前时间。',$('#movedAt',d));
-  if(obj.area===r.area&&obj.pos===r.pos&&obj.coord===r.coord&&obj.height===r.height)return d.fail('迁移需要改变实际位置。只调整目录可使用“批量调整目录”。');
+  if(obj.pos===r.pos&&obj.coord===r.coord&&obj.height===r.height&&obj.datum===r.datum)return d.fail('迁移需要改变实际位置。只调整目录可使用“批量调整目录”。');
   if(MOBILE[r.model]&&!obj.located)obj.located=at+':00';
   await change(s=>{
    s.rows[s.rows.findIndex(x=>x.uid===r.uid)]=obj;
-   logEntry(s,'设备迁移','迁移时间　'+at+'\n原位置　'+old+'\n新位置　'+path(obj.dir)+'　'+[obj.area,obj.pos].filter(Boolean).join(' · ')+'\n'+diff(r,obj,!!(r.photos.length||newPhotos.length))+(get(d,'moveNote')?'\n说明　'+get(d,'moveNote'):''),obj);
+   logEntry(s,'设备迁移','迁移时间　'+at+'\n原位置　'+old+'\n新位置　'+path(obj.dir)+'　'+obj.pos+'\n'+diff(r,obj,!!(r.photos.length||newPhotos.length))+(get(d,'moveNote')?'\n说明　'+get(d,'moveNote'):''),obj);
    if(r.photos.length)s.logs[0].oldPhotos=r.photos;
   });
   toast('迁移完成，已保留原位置记录');
@@ -1948,10 +1993,10 @@ function migrate(r){
 }
 $('#batch').onclick=()=>{
  const n=picked.size;if(!n)return;
- modal('批量调整目录',`<div class="memo">已选 <strong>${n}</strong> 台（套）。本操作仅调整目录归属，实际位置和坐标保持不变。</div>
- <div class="formGrid one">${field('目标目录','targetDir',select('targetDir',dirOptions('')),true)}</div>`,
+ const dialog=modal('批量调整目录',`<div class="memo">已选 <strong>${n}</strong> 台（套）。所在区域随目标目录更新，具体位置和坐标保持不变。</div>
+ <div class="formGrid one">${field('目标目录','targetDir',directoryButton('targetDir'),true)}</div>`,
  {width:560,cancel:'取消',save:'确定调整',accept:async d=>{
-  const key=get(d,'targetDir');if(!key)return d.fail('请选择目标目录。');
+  const key=get(d,'targetDir');if(!state.dirs.some(x=>x.key===key))return d.fail('请选择目标目录。',$('#targetDir',d));
   let amount=0;
   const toMove=state.rows.filter(r=>picked.has(r.uid)&&r.dir!==key);
   if(!toMove.length)return d.fail('所选设备已在目标目录下。');
@@ -1962,6 +2007,7 @@ $('#batch').onclick=()=>{
   },()=>{picked.clear();if(mode==='area')chain(key).forEach(x=>expanded.add(x.key))});
   toast('已调整 '+amount+' 台（套）设备的目录');
  }});
+ attachDirectory(dialog,'targetDir');
 };
 
 function logView(items){
@@ -1995,8 +2041,8 @@ function details(r){
  const t=typeOf(r.model),logs=records(r);
  const info=(title,entries)=>`<section class="box"><h3>${title}</h3><dl class="detailGrid">${entries.map(([k,v,w])=>`<div class="${w?'fullrow':''}"><dt>${k}</dt><dd>${esc(v||'—')}</dd></div>`).join('')}</dl></section>`;
  const d=modal('设备详情',`<div class="detail-head">${mark(t)}<div class="grow"><strong>${MODELS[r.model]}</strong><div>${esc(r.no)}　·　${t}</div></div><span class="pill">${r.enabled?'已启用':'已停用'}</span>${statusHTML(r)}</div>`+
- info('基本信息',[['设备别名',r.alias],['数据来源',r.source],['识别号',r.ref],['安装日期',r.date],['最后通信',r.seen],[ownerLabel(typeOf(r.model)),r.unit.join('、'),true],['可见单位',r.visible.join('、'),true]])+
- info('目录与位置',[['所属目录',path(r.dir)],['所在区域',r.area],[posLabel(r.model),r.pos],['点位坐标',r.coord],['高程',r.height?r.height+' m · '+r.datum:''],[MOBILE[r.model]?'位置时间':'最近更新',MOBILE[r.model]?r.located:r.updated]])+
+ info('基本信息',[['设备别名',r.alias,true],['设备识别号',r.ref],['安装日期',r.date],['最后通信',r.seen],[ownerLabel(typeOf(r.model)),r.unit.join('、'),true],['可见单位',r.visible.join('、'),true]])+
+ info('目录与位置',[['所属目录',path(r.dir)],['所在区域',areaOf(r.dir)],[posLabel(r.model),r.pos],['点位坐标',r.coord],['高程',r.height?r.height+' m · '+r.datum:''],[MOBILE[r.model]?'位置时间':'最近更新',MOBILE[r.model]?r.located:r.updated]])+
  info('专属信息',[...attributes(r.model).map(([k,a,unit],i)=>[k,r.attrs[i]?r.attrs[i]+(unit?' '+unit:''):'']),['备注',r.memo,true]])+
  (r.photos.length?'<section class="box"><h3>安装位置照片</h3><div class="pictures"></div></section>':'')+
  (admin()?`<section class="box"><div class="spread"><h3>变更记录</h3>${link('moreLogs','全部记录（'+logs.length+'）')}</div>${logView(logs.slice(0,3))}</section>`:''),
@@ -2019,10 +2065,10 @@ $('#guide').onclick=()=>{
 };
 $('#about').onclick=()=>{
  const d=modal('示例数据与本地保存',`<div class="stack">
- <p>台账含 ${TYPES.length} 类、${Object.keys(MODELS).length} 种、${SEEDS.length} 台（套）示例设备。定位卡由寻息平台绑定。单位目录取自智慧工地预警的人员管理，示例中 10 家单位均在场。设备归属、可见范围及识别号等仅用于演示。</p>
- <p>目录调整只改变台账分类。现场迁址请通过“更多 → 设备迁移”记录位置变化。运行状态由通信快照展示，不需填写离线原因。</p>
- <p>数据来源和可见单位仅用于登记。角色切换只演示操作权限，尚未连接其他业务系统。</p>
- <div class="memo ${db?'':'warn'}">${db?'修改、照片和操作记录保存在当前浏览器。x5 使用独立的示例台账，不读取或修改旧版本的保存记录。复制 HTML 不会携带修改，清除浏览器站点数据可能丢失记录。导出的工作簿不含照片和操作记录。':'本地数据库不可用。当前改动只能临时保存在本页，关闭或刷新前请导出。'}</div>
+ <p>台账含 ${TYPES.length} 类、${Object.keys(MODELS).length} 种、${SEEDS.length} 台（套）示例设备。定位卡由寻息平台绑定。单位目录取自智慧工地预警的人员管理，示例中 10 家单位均在场。设备归属、可见范围及设备识别号等仅用于演示。</p>
+ <p>所在区域由所属目录的一级区域自动确定。归入移动设备或未分类设备时，区域留空。调整目录不改变具体位置和坐标。现场迁址请通过“更多 → 设备迁移”记录位置变化。运行状态由通信快照展示，不需填写离线原因。</p>
+ <p>接入系统按设备名称自动匹配。设备识别号可留空，填写后在同一接入系统内须唯一。角色切换只演示操作权限，尚未连接其他业务系统。</p>
+ <div class="memo ${db?'':'warn'}">${db?'修改、照片和操作记录保存在当前浏览器。x6 使用独立的示例台账，不读取或修改旧版本的保存记录。复制 HTML 不会携带修改，清除浏览器站点数据可能丢失记录。导出的工作簿不含照片和操作记录。':'本地数据库不可用。当前改动只能临时保存在本页，关闭或刷新前请导出。'}</div>
  </div>`,{extra:admin()?link('restore','恢复示例数据','reset','btn secondary'):''});
  if(admin())$('#restore',d).onclick=async()=>{
   if(!await ask('恢复示例数据','将清除本原型当前浏览器内的自定义目录、台账修改、照片和操作记录，恢复为初始数据。确定继续吗？','确认恢复',true))return;
@@ -2141,17 +2187,18 @@ async function readXLSX(bytes){
  return rows;
 }
 
-const HEADERS=['设备编号','设备类型','设备名称','设备别名','所属目录','所在区域','安装位置/最后位置','所属单位','可见单位','数据来源','识别号','启用状态','安装日期','点位坐标','高程','高程类型','位置时间','备注','专属字段一','专属字段二'];
+const HEADERS=['设备编号','设备类型','设备名称','设备别名','所属目录','所在区域','安装位置/最后位置','所属单位','可见单位','设备识别号','启用状态','安装日期','点位坐标','高程','高程类型','位置时间','备注','专属字段一','专属字段二'];
+const INPUT_HEADERS=HEADERS.filter(k=>k!=='所在区域');
 function formatRow(r){
- return [r.no,typeOf(r.model),MODELS[r.model],r.alias,path(r.dir),r.area,r.pos,r.unit.join('、'),r.visible.join('、'),r.source,r.ref,r.enabled?'启用':'停用',r.date,r.coord,r.height,r.datum,r.located,r.memo,...r.attrs];
+ return [r.no,typeOf(r.model),MODELS[r.model],r.alias,path(r.dir),areaOf(r.dir),r.pos,r.unit.join('、'),r.visible.join('、'),r.ref,r.enabled?'启用':'停用',r.date,r.coord,r.height,r.datum,r.located,r.memo,...r.attrs];
 }
 const referenceSheets=()=>[
  ['设备分类',[['设备类型','设备名称','专属字段一','专属字段二','位置含义'],...Object.keys(MODELS).map(m=>[typeOf(m),MODELS[m],...attributes(m).map(([k,opt,u])=>k+(u?'（'+u+'）':'')+(Array.isArray(opt)?'  '+opt.join('、'):'')),posLabel(m)])]],
- ['目录与选项',[['所属目录','单位','数据来源','启用状态','高程类型'],...Array.from({length:Math.max(state.dirs.length,UNITS.length,SOURCES.length)},(_,i)=>[state.dirs[i]?path(state.dirs[i].key):'',UNITS[i],SOURCES[i],['启用','停用'][i],datums[i]])]]
+ ['目录与选项',[['所属目录','单位','启用状态','高程类型'],...Array.from({length:Math.max(state.dirs.length,UNITS.length)},(_,i)=>[state.dirs[i]?path(state.dirs[i].key):'',UNITS[i],['启用','停用'][i],datums[i]])]]
 ];
 function template(){
- download('智慧工地-设备导入模板',[['设备清单',[HEADERS]],
- ['填写说明',[['字段','填写要求'],['设备编号','必填，项目内唯一。按文本格式填写，保留前导零。'],['设备类型、设备名称','必填，按设备分类表中的对应关系填写。'],['所属目录','使用目录与选项表的完整路径。留空归入未分类设备。'],['安装位置/最后位置','固定设备必填。移动设备可填最后布设点。'],['所属单位、可见单位','两列均必填。视频监控的所属机构填在所属单位列。均按目录与选项表填写单位全称，多家用顿号分隔。所属单位自动纳入可见范围。'],['数据来源、识别号','来源留空为手工登记，其他来源须填识别号，同一来源内唯一。'],['启用状态','启用或停用，留空为启用。运行状态由通信记录判断，不通过台账导入。已启用设备首次通信前显示“未接入”，停用设备显示“—”。'],['安装日期、位置时间','按文本填写 YYYY-MM-DD、YYYY-MM-DD HH:mm:ss，位置时间仅限移动设备。'],['点位坐标、高程','坐标按经度,纬度填写。高程单位为米，与高程类型成对填写。'],['专属字段一、二','根据设备分类表填写对应字段。覆盖半径、采集周期只填数值。'],['导入说明','请将数据填在首张工作表，表头不要修改，不允许公式。每批最多 1000 条。']]],
+ download('智慧工地-设备导入模板',[['设备清单',[INPUT_HEADERS]],
+ ['填写说明',[['字段','填写要求'],['设备编号','必填，项目内唯一。按文本格式填写，保留前导零。'],['设备类型、设备名称','必填，按设备分类表中的对应关系填写。'],['所属目录','使用目录与选项表的完整路径。所在区域自动确定，无需填写。目录留空归入未分类设备。'],['安装位置/最后位置','固定设备必填。移动设备可填最后布设点。'],['所属单位、可见单位','两列均必填。视频监控的所属机构填在所属单位列。均按目录与选项表填写单位全称，多家用顿号分隔。所属单位自动纳入可见范围。'],['设备识别号','选填，最多 80 个字符。按文本填写并保留前导零。接入系统按设备名称自动匹配，同一系统内设备识别号须唯一。'],['启用状态','启用或停用，留空为启用。运行状态由通信记录判断，不通过台账导入。已启用设备首次通信前显示“未接入”，停用设备显示“—”。'],['安装日期、位置时间','按文本填写 YYYY-MM-DD、YYYY-MM-DD HH:mm:ss，位置时间仅限移动设备。'],['点位坐标、高程','坐标按经度,纬度填写。高程单位为米，与高程类型成对填写。'],['专属字段一、二','根据设备分类表填写对应字段。覆盖半径、采集周期只填数值。'],['导入说明','请将数据填在首张工作表，表头不要修改，不允许公式。每批最多 1000 条。']]],
  ...referenceSheets()]);
 }
 $('#export').onclick=()=>{
@@ -2165,7 +2212,7 @@ $('#export').onclick=()=>{
 function parseImport(grid){
  if(!grid.length||!grid[0])throw Error('请在首行填写模板表头。');
  if(grid.length>1001)throw Error('每次最多导入 1000 条设备。');
- const heads=grid[0].map(s=>s.trim().replace(/^\*/,'').replace(/^所属机构$/,'所属单位'));
+ const heads=grid[0].map(s=>s.trim().replace(/^\*/,'').replace(/^所属机构$/,'所属单位').replace(/^识别号$/,'设备识别号'));
  const missed=['设备编号','设备类型','设备名称','所属单位','可见单位','安装位置/最后位置'].filter(v=>!heads.includes(v));
  if(missed.length)throw Error('缺少表头　'+missed.join('、')+'。请使用本页模板。');
  if(heads.some((x,i)=>x&&heads.indexOf(x)!==i))throw Error('存在同名表头，请核对模板。');
@@ -2173,12 +2220,12 @@ function parseImport(grid){
  const out=[],numbers=new Map(),refs=new Map(),count=(m,k)=>m.set(k,(m.get(k)||0)+1);
  grid.slice(1).forEach((row,i)=>{
   if(!row?.some(s=>s.trim()))return;
-  const [no,t,label,alias,folder,area,pos,ownerText,show,origin,ref,on,install,coord,height,datum,located,memo,a,b]=HEADERS.map(k=>(row[heads.indexOf(k)]||'').trim());
+  const [no,t,label,alias,folder,pos,ownerText,show,ref,on,install,coord,height,datum,located,memo,a,b]=INPUT_HEADERS.map(k=>(row[heads.indexOf(k)]||'').trim());
   const model=modelPairs(t).find(([k,v])=>v===label)?.[0],dir=folder?paths.get(folder.replace(/\s*\/\s*/g,'/')):'free';
   const unit=splitUnits(ownerText),visible=splitUnits(show);
   if(visible.length)for(const name of unit)if(!visible.includes(name))visible.push(name);
   const date=/^\d{5}$/.test(install)?new Date((+install-25569)*864e5).toISOString().slice(0,10):install;
-  const r={uid:id(),no,model,alias,dir,area,pos,unit,visible,source:origin||SOURCES[0],ref,enabled:on!=='停用',date,coord:coord.replace('，',','),height,datum,located,memo,attrs:[a,b],photos:[],seen:'',updated:stamp()};
+  const r={uid:id(),no,model,alias,dir,pos,unit,visible,source:systemFor(model),ref,enabled:on!=='停用',date,coord:coord.replace('，',','),height,datum,located,memo,attrs:[a,b],photos:[],seen:'',updated:stamp()};
   let error=!TYPES.includes(t)||!model?'设备类型与标准名称不匹配':!dir?'未找到对应目录':on&&!['启用','停用'].includes(on)?'启用状态须为启用或停用':located&&!MOBILE[model]?'固定设备请留空位置时间':checkRecord(r,state.rows)?.[1];
   if(!error){r.unit=unitList(r.unit);r.visible=unitList(r.visible)}
   count(numbers,norm(no));if(ref)count(refs,keyId(r));out.push({line:i+2,r,label,error});
@@ -2186,7 +2233,7 @@ function parseImport(grid){
  if(!out.length)throw Error('未读到设备数据，请填写首张工作表。');
  for(const item of out){
   const r=item.r;if(!item.error&&numbers.get(norm(r.no))>1)item.error='文件内设备编号重复';
-  if(!item.error&&r.ref&&refs.get(keyId(r))>1)item.error='文件内同一来源的识别号重复';
+  if(!item.error&&r.ref&&refs.get(keyId(r))>1)item.error='文件内同一接入系统的设备识别号重复';
  }
  return out;
 }
@@ -2197,7 +2244,7 @@ $('#import').onclick=()=>{
   <div class="pickerZone">${ic('upload')}<input type="file" id="sheet" accept=".xlsx,.csv" hidden>${link('pickSheet','选择文件','','btn')}<div id="fileName">或将文件拖至此处</div><p class="muted">支持 .xlsx 和 UTF-8 编码的 .csv，最大 5 MB，每次最多 1000 条</p></div>
   <div id="checkBox" hidden><div class="spread"><span id="checkSummary"></span>${link('issues','导出错误明细','download')}</div>
   <div class="import-grid"><table><colgroup><col width="8%"><col width="20%"><col width="22%"><col></colgroup><thead><tr><th>行号</th><th>设备编号</th><th>设备名称</th><th>校验结果</th></tr></thead><tbody id="preview"></tbody></table></div></div></div>`,
- {width:880,save:'导入有效记录',cancel:'取消',foot:'重复编号或识别号不覆盖原记录。',accept:async()=>{
+ {width:880,save:'导入有效记录',cancel:'取消',foot:'重复的设备编号或设备识别号不覆盖原记录。',accept:async()=>{
   if(!valid.length)return false;
   if(valid.length!==items.length&&!await ask('仅导入有效记录','本次将跳过 '+(items.length-valid.length)+' 条错误记录，导入 '+valid.length+' 条有效记录。','确认导入'))return false;
   await change(s=>{s.rows.unshift(...valid);valid.forEach(r=>logEntry(s,'批量导入','所属目录　'+path(r.dir),r))},focusCreated);
