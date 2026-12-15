@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-<title>智能预警 · x63 · 坪上抽水蓄能电站</title>
+<title>智能预警 · x64 · 坪上抽水蓄能电站</title>
   <style id="alertStyles">
     :root {--soft:#f7f9fc}
     *,*::before,*::after {box-sizing:border-box}
@@ -6728,12 +6728,7 @@ body.empty-workspace{--tabs:0px}
     #contact-copy svg{width:14px;height:14px}
     #contact-feedback{font-size:12px;color:#a86400;margin-top:8px}
 /* 智慧工地和设备视图共用筛选、标题及操作顺序 */
-#list-view .workspace.tree-closed {grid-template-columns:minmax(0,1fr)}
-#siteTreePanel[hidden],#list-view [hidden] {display:none!important}
-#siteTreeToggle {border:0;background:#f1f6ff;color:#1460ff;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;font-size:13px;white-space:nowrap}
-#siteTreeToggle:hover {background:#e4eeff}
-#siteTreeToggle[aria-expanded=false] .ic {transform:rotate(180deg)}
-#siteTreeToggle .ic {width:16px;height:16px}
+#list-view [hidden] {display:none!important}
 #siteResultCount {font-size:13px;white-space:nowrap;color:var(--quiet)}
 #list-view #list-heading {margin:0;font-size:16px}
 #list-head {padding:12px 0;min-height:0;flex:none;border-top:1px solid var(--gridline);gap:12px}
@@ -6789,8 +6784,6 @@ body.empty-workspace{--tabs:0px}
  #list-head .btn,#filters .btn {padding-inline:8px}
  #list-head {gap:8px}
  #list-head .list-tools {gap:6px}
- #siteTreeToggle[aria-expanded=true] span {font-size:13px}
- #siteTreeToggle {padding-inline:6px}
 }
 @container siteledger (max-width:800px) {
  #list-head {flex-wrap:wrap}
@@ -7020,9 +7013,6 @@ body.empty-workspace{--tabs:0px}
             <p id="filter-error" class="form-error" role="status" hidden></p>
             </form>
             <div id="list-head">
-              <button type="button" id="siteTreeToggle" aria-controls="siteTreePanel" aria-expanded="true">
-                <svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg><span>收起目录</span>
-              </button>
               <h2 class="panel-title" id="list-heading"></h2>
               <span id="siteResultCount" role="status"></span>
             <span id="list-scope" class="scope-label" hidden></span>
@@ -13816,7 +13806,7 @@ el('settingsReturn').hidden = !child;
         el('settingsReturnLabel').textContent = label;
       }
       const title = isDetail ? '预警详情' : route.view==='configure' ? '预警配置' : page?.label || section.label;
-    document.title = (empty?'智能预警':title)+' · x63'+(section.tabs?' · '+section.label:'')+' · 坪上抽水蓄能电站';
+    document.title = (empty?'智能预警':title)+' · x64'+(section.tabs?' · '+section.label:'')+' · 坪上抽水蓄能电站';
     }
     function saveEventPosition() {
       const rows = el('app').querySelector('.event-scroll');
@@ -15497,25 +15487,6 @@ el('settingsReturn').hidden = !child;
       // 两类定位卡的待处理 SOS 同步置顶。
       return ["person","vehicle"].includes(state.group)?matched.sort((a,b)=>Number(pendingSOS(b))-Number(pendingSOS(a))):matched;
     }
-    const treeToggle=$('siteTreeToggle'),treePanel=$('siteTreePanel');
-    let collapsed=false;
-    function updateTreePanel(){
-      if(state.group==="person"){
-        collapsed=false;
-        treeToggle.remove();
-      }else if(!treeToggle.isConnected)$("list-head").prepend(treeToggle);
-      treePanel.hidden=collapsed;
-      treePanel.parentElement.classList.toggle('tree-closed',collapsed);
-      treeToggle.setAttribute('aria-expanded',String(!collapsed));
-      const label=(collapsed?'展开':'收起')+'目录';
-      treeToggle.querySelector('span').textContent=label;
-      treeToggle.title=label;
-      treeToggle.setAttribute('aria-label',label);
-      if(activeList)renderQueryScope();
-    }
-    treeToggle.addEventListener('click',()=>{
-      collapsed=!collapsed;updateTreePanel();layoutTypes();updateWidthHint();
-    });
     function render() {
       // 每个统计维度只略过自身条件，包含跨页记录；列表与导出则使用全部查询条件。
       const scoped=records.filter(row=>row.group===state.group&&withinSelectedUnit(row));
@@ -16714,7 +16685,6 @@ el('settingsReturn').hidden = !child;
         saved={filters:{...emptyFilters(),start:link.from,end:link.to,hour:link.hour,level:link.level},onsiteOnly:false};
       }
       if(state.group!==group||sourceChanged||changed){
-      collapsed=false;
         clearBatchSelection();
         Object.assign(state,{group,unit:saved?.unit||"all",onsiteOnly:saved?.onsiteOnly??true,
           expanded:new Set(saved?.expanded||["all"]),filters:{...(saved?.filters||emptyFilters())},page:saved?.page||1,pageSize:saved?.pageSize||20});
@@ -16728,7 +16698,7 @@ el('settingsReturn').hidden = !child;
       if(configuration){openSettings();return;}
       activeList=true;
       for(const radio of root.querySelectorAll('input[name="tree-mode"]'))radio.checked=radio.value===(state.onsiteOnly?"onsite":"all");
-      updateTreePanel();syncFilterControls();renderTree();render();
+      syncFilterControls();renderTree();render();
       $("table-scroll").scrollTop=saved?.top||0;$("table-scroll").scrollLeft=saved?.left||0;
       $("unit-tree").scrollTop=saved?.treeTop||0;
       updateWidthHint();
@@ -17601,7 +17571,7 @@ return false;
       $("expand-query").textContent=folded&&criteria.length?"筛选 ("+criteria.length+")":"展开筛选";
       $("expand-query").title=criteria.join(" · ")||"展开查询条件";
       const scope=state.unit==="all"?"":selectedSource()?.path.join(" / ")||unitPath(state.unit);
-      const label=[collapsed?(state.group==="person"?sourceTitle():state.group==="environment"?envModes[envMode]:""):"",scope,...(folded?criteria:[])].filter(Boolean).join(" · ");
+      const label=[scope,...(folded?criteria:[])].filter(Boolean).join(" · ");
       $("list-scope").textContent=label;$("list-scope").hidden=!label;$("list-scope").title=label;
     }
     function toggleQuery(){
