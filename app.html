@@ -1228,7 +1228,7 @@ file:'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6'
 const apps=[
 ['人员看板','users','#2469ff'],['人员定位','pin','#ff6941'],['智能预警','sos','#ff3d44','list'],['智能旁站','eye','#596cf3','watch'],
 ['车辆看板','car','#2873ff'],['车辆定位','pin','#00bc9e'],['视频监控','cam','#05b7ee'],['更多应用','grid','#347ff7','more'],
-['安全管理','shield','#556cf9'],['质量管理','check','#168cff'],['进度管理','clock','#ff8526'],['投资管理','yuan','#ff5648'],['花名册','contacts','#ffb017'],['车辆档案','folder','#06bde9'],['临时车辆录入','car','#5875fc'],['车况检查','check','#1688ff'],['固定资产','folder','#347ff7']
+['安全管理','shield','#556cf9'],['质量管理','check','#168cff'],['进度管理','clock','#ff8526'],['投资管理','yuan','#ff5648'],['花名册','contacts','#ffb017'],['车辆档案','folder','#06bde9'],['临时车辆录入','car','#5875fc'],['车况检查','check','#1688ff'],['固定资产','folder','#347ff7','assetInbox']
 ];
 // 首页顺序以应用编号保存，不改变业务路由和消息角标。
 Object.assign(paths,{fixedLock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2'});
@@ -1442,7 +1442,7 @@ e.preventDefault();moveShortcut(at,Math.min(layoutDraft.ids.length-1,Math.max(0,
 view.querySelector('[data-slot="'+i+'"] .dragHandle').focus()
 });
 const mainTabs=['home','tasks','contacts','profile'];
-const namesByPage={rules:'预警分级规则',fleet:'设备台账',home:'首页',news:'新闻公告',list:'智能预警',stats:'统计分析',messages:'消息中心',tasks:'待办',watch:'智能旁站',more:'更多应用',contacts:'通讯录',profile:'我的',article:'新闻详情',work:'旁站任务',module:'应用概览',assetInbox:'固定资产待办',asset:'固定资产任务',inventory:'现场盘点'};
+const namesByPage={rules:'预警分级规则',fleet:'设备台账',home:'首页',news:'新闻公告',list:'智能预警',stats:'统计分析',messages:'消息中心',tasks:'待办',watch:'智能旁站',more:'更多应用',contacts:'通讯录',profile:'我的',article:'新闻详情',work:'旁站任务',assetInbox:'固定资产待办',asset:'固定资产任务',inventory:'现场盘点'};
 const taskCount=()=>model.data.filter(allowed).length;
 const countBadge=n=>n?`<span class="badge">${n>99?'99+':n}</span>`:'';
 function bellBtn(){
@@ -1462,7 +1462,7 @@ return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="${
 }
 function appButton(i){
 let [s,k,c,p]=apps[i];
-return btn(p?'enter:'+p:'module:'+i,`<span class="ico">${colorful(k,c)}</span>${s}`,'appicon').replace('<button ',route.page==='home'?'<button data-home-id="'+i+'" ':'<button ')
+return btn(p?'enter:'+p:'existingApp:'+i,`<span class="ico">${colorful(k,c)}</span>${s}`,'appicon').replace('<button ',route.page==='home'?'<button data-home-id="'+i+'" ':'<button ')
 }
 const grid=ids=>`<div class="appgrid">${ids.map(appButton).join('')}</div>`;
 const sectionTitle=(t,a,l)=>`<div class="sectiontitle"><h2>${t}</h2>${btn(a,l+icon('right',15))}</div>`;
@@ -1483,12 +1483,6 @@ ${btn('enter:news','查看全部新闻公告'+icon('right',14),'full accent')}</
 function morePage(){
 let groups=[['安全与预警',[2,8]],['人员管理',[0,1,12]],['车辆管理',[4,5,13,14,15]],['视频与旁站',[6,3]],['工程管理',[9,10,11]],['资产管理',[16]]];
 return '<div class="appgroup">'+groups.map(([k,g])=>panel(k,grid(g))).join('')+'</div>'
-}
-function modulePage(i){
-let [name,ico,c]=apps[i],t=i===0||i===1||i===12?1:[4,5,13,14,15].includes(i)?2:0;
-if(i===11)return panel(name,sub('原 APP 业务入口，当前智能预警目录不包含此业务。'));let k=({8:'safety',9:'quality',10:'progress'})[i]||'site';
-let related=domainRows(k).filter(e=>open(e)&&(t?e.g===t:i===6?e.pic!=null:true)).sort(order);
-return panel('',row('<span class="ico" style="width:38px">'+colorful(ico,c)+'</span><b>'+name+'</b>'))+panel('',btn('domain:'+k,'进入'+label(k)+'预警'+icon('right'),'btn full primary'))+(related.length?panel('相关未解除预警',related.slice(0,4).map(e=>btn('detail:'+e.id,e.title+icon('right',14),'pick')).join('')||sub('暂无记录')):'')
 }
 function profile(){
 return panel('当前账号',pair('当前角色',roles[role])+pair('当前项目','华电福泉坪上抽水蓄能电站')+btn('role','切换角色','btn full'))+
@@ -1835,9 +1829,9 @@ if(mainTabs.includes(p))return tab(p);
 stack=[{page:'home',scroll:rootPositions.home||0}];resetAlert();selectedMsg=0;
 route={page:p};render()
 }
-const pageHandlers={assetInbox:tasks,asset:assetPage,inventory:inventoryPage,rules:rulePage,fleet,home,more:morePage,news:newsPage,article,watch,work:workPage,tasks,contacts,profile,module:()=>modulePage(route.id)};
+const pageHandlers={assetInbox:tasks,asset:assetPage,inventory:inventoryPage,rules:rulePage,fleet,home,more:morePage,news:newsPage,article,watch,work:workPage,tasks,contacts,profile};
 function render(top=0){
-if($('toast').textContent==='长按应用可调整首页布局')$('toast').hidden=true;
+if($('toast').textContent==='长按应用可调整首页布局'||$('toast').textContent.endsWith('沿用现有页面'))$('toast').hidden=true;
 let p=route.page,e=current(),h='',root=mainTabs.includes(p);
 $('watermark').innerHTML=Array.from({length:16},(_,i)=>'<span style="top:'+(7+Math.floor(i/2)*13)+'%;left:'+(i%2?57:7)+'%">'+roles[role]+'</span>').join('');
 serial=0;$('app').dataset.page=p;$('app').dataset.domain=route.domain||'';
@@ -1851,7 +1845,6 @@ let title=namesByPage[p]||'';
 if(p==='detail')title=e?.env?'环境监测预警':'预警详情';
 if(p==='edit')title={handle:'处理预警',approve:'预警审核',verify:'现场复核'}[allowed(e)]||'办理详情';
 if(p==='article')title=newsTypes[stories[route.id].type]+'详情';
-if(p==='module')title=apps[route.id][0];
 if(root&&p!=='home')head.innerHTML+='<div class="nav"><h1>'+title+'</h1></div>';
 if(!root)head.innerHTML+=nav(title,p==='more'?btn('manageApps','管理应用','manageLink'):p==='messages'?ib('simulate','send','模拟推送'):p==='watch'?bellBtn():p==='stats'?ib('menu','more','更多操作'):'');
 h=pageHandlers[p]?pageHandlers[p]():p==='stats'?stats():p==='messages'?messages():e?(p==='detail'?detail(e):edit(e)):empty('预警不存在','all','返回列表')
@@ -1880,11 +1873,11 @@ return closeLayout()
 if(dirty)return confirmBox('放弃未保存的内容？','本次填写的内容尚未保存，离开后将丢失。','discard','放弃并返回');
 form=null;
 if(isBusinessList()){
-// 从其他应用直接进入专项时没有总览快照，建立默认总览并以首页为上一级。
+// 总览状态缺失时回到默认总览。
 let parent=stack.at(-1);
 if(parent?.page!=='list'||parent.domain)return jump('list');
 period7=parent.overviewPeriod??null
-}else if(route.page==='list'&&!route.domain&&['more','module'].includes(stack.at(-1)?.page)){
+}else if(route.page==='list'&&!route.domain&&stack.at(-1)?.page==='more'){
 return tab('home')
 }
 route=stack.pop()||{page:'home'};
@@ -1967,7 +1960,7 @@ function help(){sheet('使用说明',`
 <h3>首页提醒</h3><p>铃铛上的红点表示有未读消息，点开消息中心可查看数量。底部“待办”显示智能预警、智能旁站和固定资产中需要本人办理的任务总数。阅读消息不会减少待办。风险提示条优先显示待处理的 SOS，点左侧查看事件详情，点“高等级预警”查看Ⅰ、Ⅱ级未解除预警。</p><div class="divider"></div>
 <h3>待办</h3><p>待我处理只显示当前需要本人办理的任务。本人已操作、流程未结束的任务列入我已处理，退回重办后回到待我处理。已办结显示本人参与的已结束任务。任务时间取预警最近办理时间或触发时间、旁站任务时间、资产任务最近办理或发起时间。固定资产可按名称或编号检索，盘点时核对资产卡片，添加现状照片并填写结果。</p><div class="divider"></div>
 <h3>预警分布与筛选</h3><p>顶部显示当前业务范围内的总量。点“高等级”查看Ⅰ、Ⅱ级预警。点“自定义”可多选级别，确认前可查看匹配条数。点右侧已选组合可重新选择，点“全部级别”仅取消级别限制。右上角“筛选”与快捷栏同步。业务、单位等条件可点标签移除。切换到“我的待办”或“按触发时间”时取消首页带入的高等级限制。在预警分布中点业务名称进入专项。点左上角“总览”可回到进入前的筛选结果和列表位置，点中间标题可直接切换专项。“全部质量”等分类仅显示当前专项的全部子类。“按触发时间”显示首次触发级别，“当前未解除”显示当前级别或恢复前级别。历史预警保留触发时的判定依据。安全监测由配置管理员跟踪、复核，环境监测由现场复核人复核。配置管理员可查看送达回执，其他角色只显示本人消息。</p><div class="divider"></div>
-<h3>首页与公告</h3><p>点击应用区下方的箭头可展开或收起应用。在首页顶部，也可以在应用区下滑展开、上滑收起。长按应用约半秒即可拖动排序，也可进入“更多应用”后点击“管理应用”。点击红色减号移除，点击蓝色加号添加。选择收起时显示的行数，点击“完成”或“保存”生效。移除的应用仍可在“更多应用”中打开。点击新闻公告右侧的“查看更多”，可检索标题或正文。</p><div class="divider"></div><h3>人工处置</h3><p>处理人填写措施并提交审核。审批人在“我的待办”中审核，退回后由处理人补充并重新提交。</p><div class="divider"></div>
+<h3>首页与公告</h3><p>点“智能预警”进入总览，在“预警分布”中选择安全、质量等业务。安全管理、质量管理等应用沿用现有页面。点击应用区下方的箭头可展开或收起应用。在首页顶部，也可以在应用区下滑展开、上滑收起。长按应用约半秒即可拖动排序，也可进入“更多应用”后点击“管理应用”。点击红色减号移除，点击蓝色加号添加。选择收起时显示的行数，点击“完成”或“保存”生效。移除的应用仍可在“更多应用”中打开。点击新闻公告右侧的“查看更多”，可检索标题或正文。</p><div class="divider"></div><h3>人工处置</h3><p>处理人填写措施并提交审核。审批人在“我的待办”中审核，退回后由处理人补充并重新提交。</p><div class="divider"></div>
 <h3>预警解除</h3><p>质量、进度和智能建造预警由来源业务确认解除。安全监测支持跟踪和现场复核。环境监测数据中断期间不判定恢复。设备恢复有效通信后自动消警。</p><div class="divider"></div>
 <h3>数据保存</h3><p>办理记录和附件保存在当前浏览器，存储不可用时仅本次有效。</p>
 ${btn('hide','知道了','btn full primary')}`)}
@@ -2119,9 +2112,9 @@ let a=domainRows(v).filter(item=>open(item)&&!item.end).sort(order);return sheet
 case 'enter':return enter(v);
 case 'jump':return jump(v);
 case 'root':return tab(v);
-case 'create':return sheet('快捷入口',btn('enter:list','智能预警'+icon('right'),'pick')+btn('enter:watch','智能旁站'+icon('right'),'pick')+btn('enter:news','新闻公告'+icon('right'),'pick')+btn('simulate','模拟推送'+icon('send'),'pick'));
+case 'create':return sheet('快捷入口',btn('enter:watch','智能旁站'+icon('right'),'pick')+btn('enter:news','新闻公告'+icon('right'),'pick')+btn('simulate','模拟推送'+icon('send'),'pick'));
 case 'contact':return sheet(units[i],pair('联系岗位','现场值班人员')+pair('联系方式','138 **** 00'+pad(i+1)));
-case 'module':return i===16?go('assetInbox'):go('module',i);
+case 'existingApp':return toast('“'+apps[i][0]+'”沿用现有页面');
 case 'assetTask':if(assetById(v))return go('asset',v);return toast('当前账号没有此任务');
 case 'assetStart':if(!assetById(route.id)||assetById(route.id).stage)return;return go('inventory',route.id);
 case 'assetCamera':return $('camera10').click();
