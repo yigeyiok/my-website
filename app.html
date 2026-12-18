@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1460ff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>智能预警 · 全业务移动端 x10 · 华电福泉坪上抽水蓄能电站</title>
+<title>智能预警 · 全业务移动端 · 华电福泉坪上抽水蓄能电站</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--b:#1460ff;--ink:#15243c;--mut:#71819a;--line:#e8edf5;--bg:#f3f6fa;--red:#de3634;--pad:15px;--bot:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px)}
@@ -117,7 +117,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at top,#
 #view.front{padding:0;background:white}
 .project-cover{position:relative;background-color:#245897;background-image:var(--photo);background-repeat:no-repeat;background-size:116% auto;background-position:0 -1cqw;height:calc(41cqw + max(0px,var(--top) - 8cqw));border:0}
 .project-cover>.iconbox{position:absolute;top:calc(16cqw - 22px);right:9px;color:white}
-.project-cover .badge{border-color:#3662a2}
+.iconbox .unread-dot{position:absolute;top:8px;right:7px;width:10px;height:10px;border:1.5px solid #fff;background:#ee4545;border-radius:50%;pointer-events:none}
 .frontmain{background:white;border-radius:18px 18px 0 0;margin-top:-17px;position:relative;padding:9px var(--pad) 24px}
 .cover #system.scrolled{color:#1f2329;left:0;right:0;padding:0 23px;background:white}
 #app[data-page="article"] .storybody h1{text-wrap:balance}
@@ -164,9 +164,11 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at top,#
 .homeApps.single .appicon{min-width:92px}
 .urgentbar{display:flex;align-items:center;color:#ce3933;background:#fff2f0;border-radius:8px;font-size:13px;padding:0 5px 0 10px;gap:7px;margin-bottom:6px}
 .urgentbar.orange{color:#bc5a09;background:#fff5e9}
-.urgentbar button{font-size:13px;text-align:left}.urgentbar .morecount{flex:none;min-width:44px}
+.urgentbar button{font-size:13px;text-align:left}
+.urgentbar .more-alerts{flex:none;white-space:nowrap;gap:2px;padding:0 3px 0 6px;position:relative}
+.urgentbar .more-alerts:before{content:"";position:absolute;left:-2px;height:14px;width:1px;background:currentColor;opacity:.22}
 .urgentbar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.urgentbar b{white-space:nowrap;font-size:12px}
+.urgentbar b{white-space:nowrap;font-size:12px;max-width:49%;overflow:hidden;text-overflow:ellipsis;flex:none}
 .sectiontitle{min-height:44px;display:flex;justify-content:space-between;align-items:center}
 .sectiontitle h2{font-size:17px;position:relative;isolation:isolate}
 .sectiontitle h2:after{position:absolute;content:"";bottom:2px;left:0;right:0;height:5px;border-radius:1px;background:linear-gradient(90deg,#cbe8ff,#75a9ff);z-index:-1}
@@ -194,7 +196,6 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at top,#
 .tabs .create span{margin-top:-18px;display:grid;place-items:center;background:linear-gradient(155deg,#4aa5ff,#217bff);color:white;border-radius:50%;width:52px;height:52px;border:3px solid white;box-shadow:0 2px 7px #2475fb22}
 #head:not(.cover){box-shadow:0 1px 3px #1d3b6a05}
 .nav{height:45px}.nav h1{font-size:17px}
-.nav .badge{top:1px}
 #categories:not(:empty){background:white}
 .topline{display:flex;background:white;border-bottom:1px solid var(--line)}
 .topline button{flex:1;position:relative;font-size:14px;min-width:0}
@@ -406,6 +407,14 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at top,#
 #app .card .summary{overflow-wrap:anywhere}
 @media(max-width:355px){.bands .tag{font-size:10px;padding-inline:2px}.metric7 button{font-size:12px}.events7 button{font-size:11px}.hist7 small{font-size:9px}}
 .nav h1 .title8{pointer-events:auto;font:inherit;gap:3px}
+.nav .overviewBack{min-width:68px;min-height:44px;justify-content:flex-start;gap:1px;padding:0 8px 0 5px;color:var(--b);font-size:15px;font-weight:500;white-space:nowrap}
+.nav .overviewBack svg{stroke-width:2}
+.nav .overviewBack:active,.nav h1 .title8:active{background:#edf4ff;border-radius:8px}
+#app[data-page="list"] .subcats span{white-space:nowrap}
+@media(max-width:350px){
+.nav .overviewBack{min-width:64px;font-size:14px;padding-left:2px}
+#app[data-domain="device"] .strip.subcats button span{font-size:11px;padding:0 2px}
+}
 .pick.current8{color:var(--b)}
 .bizPick,.orderPick{gap:10px;min-height:52px}
 .orderPick .sub{font-weight:400;font-size:12px;margin-top:3px}
@@ -469,6 +478,60 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at top,#
 .task9 .assetLine10 span{white-space:nowrap}
 #app[data-page="assetInbox"] .active9{font-size:13px}
 #app[data-page="assetInbox"] .active9 button{white-space:nowrap}
+/* 预警列表的快捷选择与已选条件 */
+#app[data-page="list"] #categories{background:var(--bg);max-height:46dvh;overflow-y:auto;scrollbar-width:thin}
+#app[data-page="list"] .quicksearch{padding-top:5px}
+.levelChoices,.conditionRow,.conditionRail{display:flex;align-items:center;gap:8px}
+.levelChoices{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.67fr) minmax(0,1.29fr);padding:0 var(--pad) 4px;gap:6px}
+.levelChoices button{min-width:0;background:#fff;border:1px solid #dfe5ed;min-height:40px;padding:0 2px;gap:3px;border-radius:9px;font-size:13px;font-size:clamp(12px,3.33cqw,14px);line-height:1.35;color:#41516b;white-space:nowrap}
+.levelChoices button[aria-pressed="true"]{background:#e9f1ff;color:var(--b);border-color:var(--b);font-weight:600}
+.levelChoices svg{stroke-width:2.4}
+.levelChoices .customLevel{gap:2px}
+.levelChoices .customLevel.longLabel{letter-spacing:-.25px}
+.levelChoices .customLevel.longLabel svg{width:12px}
+.levelChoices .customLevel svg:last-child{stroke-width:2}
+.levelSheet .levelHint{font-size:13px;color:#63748e;padding:0 0 10px;flex:none}
+.levelOptions{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+.levelOptions .gradePick{width:100%;min-height:54px;justify-content:flex-start;gap:10px;padding:0 6px;border-top:1px solid var(--line);font-size:15px;text-align:left}
+.gradePick .gradeColor{height:9px;width:9px;border-radius:50%;flex:none}
+.gradePick .gradeBox{display:grid;place-items:center;margin-left:auto;width:20px;height:20px;border:1.5px solid #bdc8d9;border-radius:5px;color:transparent}
+.gradePick[aria-checked="true"] .gradeBox{background:var(--b);border-color:var(--b);color:#fff}
+.gradeBox svg{stroke-width:2.6}
+.levelSheet .actions button{min-height:48px}
+.conditionRow{padding:2px var(--pad) 3px;gap:4px;align-items:flex-start}
+.conditionRail{flex:1;min-width:0;flex-wrap:wrap;gap:4px 6px}
+.conditionRail button{gap:5px;padding:0 9px;max-width:100%;min-height:36px;flex:none;white-space:nowrap;background:#e6efff;border-radius:7px;font-size:13px;color:#124fcd}
+.conditionRail span{overflow:hidden;text-overflow:ellipsis}
+.conditionRow>.accent{flex:none;min-height:36px;min-width:44px;font-size:13px}
+.distHeading{display:flex;align-items:center;gap:9px;min-height:24px}
+.distCount{font-size:13px;color:#62728a;font-weight:400;white-space:nowrap}
+.distCount strong{color:var(--b);font-size:15px;font-variant-numeric:tabular-nums}
+#app[data-page="list"] .moduleGrid{margin-top:10px}
+#app[data-page="list"] .listhead{min-height:44px}
+#app[data-page="list"] .listhead>b{display:flex;align-items:center}
+.gradeChoices button{white-space:nowrap}
+@media(max-width:344px){
+.levelChoices button:nth-child(2){letter-spacing:-.5px}
+}
+@media(max-width:365px){
+.levelChoices{gap:4px}
+.levelChoices button{gap:2px;padding:0 1px}
+.levelChoices svg{width:12px}
+.levelChoices .customLevel.longLabel svg:first-child{display:none}
+.opts8.gradeChoices button{gap:2px;font-size:12px}
+.gradeChoices i{height:5px;width:5px}
+}
+@media(max-height:700px){
+#app[data-page="list"] .moduleBtn{min-height:54px;padding:3px;gap:1px}
+#app[data-page="list"] .moduleStat b{font-size:18px}
+#app[data-page="list"] .moduleGrid{gap:6px;margin-top:8px}
+}
+@media(max-height:520px){
+#app[data-page="list"] .subcats{display:flex;flex-wrap:nowrap}
+#app[data-page="list"] #categories{max-height:39dvh;overflow-y:auto;scrollbar-width:none}
+#app[data-page="list"] .moduleBtn{min-height:44px;flex-direction:row-reverse;gap:6px}
+#app[data-page="list"] .moduleStat svg{display:none}
+}
 </style></head>
 <body>
 <div id="app">
@@ -606,7 +669,7 @@ return {data,msgs,drafts:{},assetJobs:seedAssetJobs(),cursor:basisTime,ver:7}
 let db,model,memOnly=false,busy=false;
 async function boot(){
 try{
-db=await new Promise((ok,no)=>{let r=indexedDB.open('ps.alert.mobile.x64.v10',1);r.onupgradeneeded=()=>r.result.createObjectStore('demo');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=no});
+db=await new Promise((ok,no)=>{let r=indexedDB.open('ps.alert.mobile.x64.v14',1);r.onupgradeneeded=()=>r.result.createObjectStore('demo');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=no});
 model=await new Promise((ok,no)=>{let r=db.transaction('demo').objectStore('demo').get('workspace');r.onsuccess=()=>ok(r.result);r.onerror=no});
 }catch{memOnly=true}
 if(!model)model=seed();
@@ -663,11 +726,11 @@ return `<article class="card" tabindex="0" aria-label="查看${e.title}详情" d
 }
 function matches(e,f,s=scope){
 let first=s===2&&!f.move;
-return (!f.biz?.length||f.biz.includes(domain(e)))&&(!f.move||moved(e,f))&&(f.age==null||age7(e)===f.age)&&(!f.urgent||e.l<=2)&&(!f.l||(first?e.initial:e.l)===+f.l)&&(!f.unit||e.unit===+f.unit)&&(!f.st||e.st===f.st)&&(!f.date||date(e.time)===f.date)&&(f.move||inDates(e.time,f))&&(!f.place||e.place===f.place)&&(!f.title||(first?e.firstTitle:e.title)===f.title)&&(!f.long||asOf()-e.time>=day)&&(!f.q||[e.id,e.firstTitle,e.title,e.desc,e.place,e.plate,e.who,e.source,e.ref,businessName(e),e.basis,e.fields?.flat().join(" "),units[e.unit]].join(' ').toLowerCase().includes(f.q.toLowerCase()))
+return (!f.biz?.length||f.biz.includes(domain(e)))&&(!f.move||moved(e,f))&&(f.age==null||age7(e)===f.age)&&(!f.levels?.length||f.levels.includes(first?e.initial:e.l))&&(!f.unit||e.unit===+f.unit)&&(!f.st||e.st===f.st)&&(!f.date||date(e.time)===f.date)&&(f.move||inDates(e.time,f))&&(!f.place||e.place===f.place)&&(!f.title||(first?e.firstTitle:e.title)===f.title)&&(!f.long||asOf()-e.time>=day)&&(!f.q||[e.id,e.firstTitle,e.title,e.desc,e.place,e.plate,e.who,e.source,e.ref,businessName(e),e.basis,e.fields?.flat().join(" "),units[e.unit]].join(' ').toLowerCase().includes(f.q.toLowerCase()))
 }
 const order=(a,b)=>Number(!!b.sos&&b.st==='待处理')-Number(!!a.sos&&a.st==='待处理')||a.l-b.l||b.time-a.time;
 
-// 预警列表统一使用同一份查询条件计算分组数量、预览及列表。
+// 顶部统计只受业务范围、子类及统计时段影响。级别、搜索等条件作用于分布与明细。
 const sortNames=['综合排序','最新触发','最早触发','预警级别','未解除时长'];
 const orderable=()=>scope!==2;
 function sortIndex(){return route.sort===4&&!orderable()?0:route.sort||0}
@@ -687,7 +750,8 @@ sheet('排序方式',sortNames.map((t,i)=>i===4&&!orderable()?'':btn('orderBy:'+
 }
 function filterScope(next){
 if(next===scope)return filter;
-let {biz,q,st,unit,l}=filter,f={biz,q,st,unit,l};
+let {biz,q,st,unit}=filter,f={biz,q,st,unit};
+if(!filter.quickHigh&&filter.levels?.length)f.levels=[...filter.levels];
 if(next!==2&&resolvedState(st))f.st='';
 if(filter.chosenDate)Object.assign(f,{from:filter.from,to:filter.to,days:filter.days,chosenDate:true});
 else if(next===2)Object.assign(f,currentPeriod());
@@ -702,13 +766,13 @@ function queryRows(k,g,s,f){
 return domainRows(k).filter(e=>(!g||e.g===g)&&scoped(e,s)&&matches(e,f,s))
 }
 function listData(){return queryRows(route.domain,cat,scope,filter).sort(compareAlerts)}
-function moduleGrid(){
+function moduleGrid(items){
 let selected=filter.biz||[];
 return '<div class="moduleGrid">'+keys.map(k=>{
-let [n,ic,c]=domains[k],count=queryRows(k,0,scope,filter).length;
+let [n,ic,c]=domains[k],count=items.filter(e=>domain(e)===k).length;
 let excluded=selected.length&&!selected.includes(k);
-if(excluded)count=queryRows(k,0,scope,businessSwitch(k)).length;
-return btn('domain:'+k,'<span class="moduleStat" style="--accent:'+c+'">'+icon(ic,16)+'<b>'+count+'</b></span>'+n,'moduleBtn'+(excluded?' out8':selected.length?' active8':''),n+'预警'+'，'+count+'条'+(excluded?'，未选中，点击单独查看':''))
+let number=excluded?'—':count;
+return btn('domain:'+k,'<span class="moduleStat" style="--accent:'+c+'">'+icon(ic,16)+'<b>'+number+'</b></span>'+n,'moduleBtn'+(excluded?' out8':selected.length?' active8':''),n+'预警'+(excluded?'，未选中，点击单独查看':'，'+count+'条'))
 }).join('')+'</div>'
 }
 function businessSwitch(k){
@@ -723,36 +787,132 @@ return f
 function chooseDomain(){
 let current=route.domain||'';
 sheet('切换业务',['',...keys].map(k=>{
+if(!k&&isBusinessList())return btn('switchBiz:all',icon('grid',19)+'<span class="grow">智能预警总览</span>'+icon('right',16),'pick bizPick accent','返回智能预警总览');
 let count=queryRows(k,0,scope,businessSwitch(k)).length,active=k===current;
 return btn('switchBiz:'+(k||'all'),'<span style="color:'+(k?domains[k][2]:'var(--b)')+'">'+icon(k?domains[k][1]:'grid',19)+'</span><span class="grow">'+(k?topic(k):'全部业务')+'</span><span class="sub">'+count+' 条</span>'+(active?icon('check',18):'<span style="width:18px"></span>'),'pick bizPick '+(active?'current8':''))
 }).join(''))
 }
 function switchBusiness(k){
 hide();if(k===route.domain)return;
+if(!k&&isBusinessList())return back();
 filter=businessSwitch(k);cat=0;take=8;
-if(!k&&stack.at(-1)?.page==='list'&&!stack.at(-1).domain)stack.pop();
 route={page:'list',domain:k,sort:sortIndex()};render()
 }
 function businessCard(e){
 return `<article class="card special" tabindex="0" data-a="detail:${e.id}">${row('<div class="grow"><b>'+eventTitle(e)+'</b> '+levelForCard(e)+'</div>'+state(e),'between')}<div class="summary">${e.desc}</div><div class="meta">${icon('pin',14)}${e.place}</div><div class="between bizmeta"><span>${businessName(e)}</span><span>${stamp(e.time)}</span></div></article>`
 }
+const gradeCodes=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'];
+const gradeName=n=>n<=4?gradeCodes[n]+'级 '+grades[n]:grades[n];
+const highSelected=f=>f.levels?.length===2&&f.levels.includes(1)&&f.levels.includes(2);
+const normalizedLevels=levels=>levels.length===grades.length-1?[]:levels;
+function toggleGrade(levels,n){
+if(!n)return [];
+return levels.includes(n)?levels.filter(x=>x!==n):[...levels,n].sort((a,b)=>a-b)
+}
+function customLevelLabel(levels){
+if(!levels.length)return '自定义';
+if(levels.length===1)return levels[0]===5?'提醒':gradeCodes[levels[0]]+'级';
+if(levels.length===2&&levels.includes(5))return gradeCodes[levels[0]]+'级、提醒';
+if(levels.length<=3&&!levels.includes(5))return levels.map(n=>gradeCodes[n]).join('、')+'级';
+return '已选'+levels.length+'项'
+}
+function levelChoices(){
+let levels=filter.levels||[],high=highSelected(filter),custom=!!levels.length&&!high;
+function choice(code,text,on){
+let picker=code==='custom',label=picker?'自定义预警级别'+(on?'，已选'+levels.map(gradeName).join('、'):''):text;
+let content=(on?icon('check',14):'')+text+(picker?icon('down',14):'');
+return btn('levelChoice:'+code,content,picker?'customLevel'+(text.length>4?' longLabel':''):'',label)
+.replace('<button ','<button aria-pressed="'+on+'" '+(picker?'aria-haspopup="dialog" ':''))
+}
+return '<div class="levelChoices" role="group" aria-label="预警级别">'+choice('all','全部级别',!levels.length)+choice('high','高等级（Ⅰ、Ⅱ级）',high)+choice('custom',customLevelLabel(custom?levels:[]),custom)+'</div>'
+}
+function openLevelSheet(){
+temp={levels:[...(filter.levels||[])]};
+let rows=grades.slice(1).map((_,index)=>{
+let n=index+1;
+return btn('pickLevel:'+n,'<i class="gradeColor" style="background:'+colors[n]+'" aria-hidden="true"></i>'+gradeName(n)+'<span class="gradeBox" aria-hidden="true">'+icon('check',16)+'</span>','gradePick')
+.replace('<button ','<button role="checkbox" ')
+}).join('');
+sheet('选择预警级别','<p class="levelHint">'+(byStart()?'按首次触发级别筛选。':'')+'可多选，不选时显示全部级别</p><div class="levelOptions" role="group" aria-label="预警级别">'+rows+'</div>'+actions(btn('resetLevels','重置')+btn('applyLevels','确定','primary wide')));
+overlay.querySelector('.sheet').classList.add('filter8','levelSheet');
+overlay.querySelector('[data-a="applyLevels"]').setAttribute('aria-live','polite');
+previewLevels()
+}
+function previewLevels(){
+let levels=normalizedLevels(temp.levels);
+overlay.querySelectorAll('.gradePick').forEach((b,i)=>b.setAttribute('aria-checked',String(temp.levels.includes(i+1))));
+let count=queryRows(route.domain,cat,scope,{...filter,levels}).length;
+overlay.querySelector('[data-a="applyLevels"]').textContent='确定（'+count+'条）'
+}
+function setListLevels(levels,quickHigh=false){
+if(levels.length)filter.levels=levels;else delete filter.levels;
+if(quickHigh)filter.quickHigh=true;else delete filter.quickHigh;
+take=8;render()
+}
+function selectedConditions(){
+let tags=[];
+function add(key,name,value=''){
+if(!name)return;
+tags.push(btn('dropCondition:'+key+':'+value,'<span>'+esc(name)+'</span>'+icon('close',14),'','移除筛选条件，'+name))
+}
+for(let k of filter.biz||[])add('biz',label(k),k);
+if(filter.unit!==undefined&&filter.unit!==''&&filter.unit!==null)add('unit',units[filter.unit]);
+add('st',filter.st);
+add('move',moveLabels[filter.move]);
+if(filter.age!=null)add('age',ageBands[filter.age]);
+if(filter.long)add('long','超过24小时');
+add('place',filter.place);
+add('title',filter.title);
+if(!byStart())add('dates',filter.date||[filter.from,filter.to].filter(Boolean).join(' 至 '));
+return tags.length?'<div class="conditionRow"><div class="conditionRail" role="group" aria-label="已选筛选条件">'+tags.join('')+'</div>'+btn('reset','清空','accent','清空筛选条件')+'</div>':''
+}
+function removeCondition(key,value){
+if(key==='biz'){
+filter.biz=filter.biz.filter(k=>k!==value)
+}else if(key==='dates'){
+for(let field of ['from','to','date','days','chosenDate'])delete filter[field]
+}else if(key==='move'){
+delete filter.move;
+if(!filter.from&&!filter.to)Object.assign(filter,currentPeriod())
+}else if(['unit','st','age','long','place','title'].includes(key))delete filter[key];
+take=8;render()
+}
+// 统计图打开的明细保留原返回路径，专项页从总览进入后可横向切换业务。
+function isBusinessList(){
+return route.page==='list'&&!!route.domain&&stack.at(-1)?.page!=='stats'
+}
 function list(){
-let k=route.domain,scopeLabel=['当前未解除','我的待办','按触发时间'],counts=scopeLabel.map((_,i)=>queryRows(k,cat,i,filterScope(i)).length);
-head.innerHTML+=nav(k?btn('domains',topic(k)+icon('down',16),'title8',topic(k)+'，切换业务'):'智能预警',ib('enter:stats','stats','统计分析')+(k?ib('ruleHere','file','分级规则'):bellBtn()))+
-`<div class="kpis">${scopeLabel.map((s,i)=>btn('scope:'+i,s+'<strong>'+counts[i]+'</strong>',i===scope?'on':'')).join('')}</div>`;
-let f=Object.entries(filter).some(([key,v])=>key==='age'||key!=='chosenDate'&&!!v&&(!byStart()||!['days','date','from','to'].includes(key)));
-$('categories').innerHTML=(k&&facets(k).length?`<div class="strip subcats">${['全部',...facets(k)].map((s,i)=>btn('cat:'+i,'<span>'+s+'</span>',cat===i?'on':'')).join('')}</div>`:'')+finder('alertQ',filter.q||'',k==='site'?'搜索人员、车牌、位置':'搜索预警、部位、来源单号','filter',f);
-let items=listData(),overview=!k&&!filter.q?panel('',row('<h2>预警总览</h2><small class="mut">'+dt(asOf()).slice(5)+'</small>'+btn('enter:rules','分级规则'+icon('right',14),'accent miniRule'),'between')+moduleGrid()):'';
-let bar='<div class="between listhead"><b>预警列表 <span class="mut">'+items.length+' 条</span></b>'+btn('sortMenu',sortNames[sortIndex()]+icon('down',15),'accent sort8')+'</div>';
-let filtersOn=f?row(`<span class="grow sub">${esc([filter.biz?.map(label).join('、'),moveLabels[filter.move],ageBands[filter.age],filter.urgent?'I、II级未解除':'',filter.q,filter.title,filter.place,filter.st,grades[filter.l],units[filter.unit],byStart()?'':filter.date,byStart()?'':[filter.from,filter.to].filter(Boolean).join(' 至 '),filter.long?'超过24小时':''].filter(Boolean).join(' · '))}</span>`+btn('reset','清除','accent'),'between'):'';
+let k=route.domain,scopeLabel=['当前未解除','我的待办','按触发时间'];
+let base=domainRows(k).filter(e=>!cat||e.g===cat),periodBase=currentPeriod();
+let counts=[base.filter(open).length,base.filter(allowed).length,base.filter(e=>inDates(e.time,periodBase)).length];
+let title=k?btn('domains',topic(k)+icon('down',16),'title8',topic(k)+'，切换业务').replace('<button ','<button aria-haspopup="dialog" '):'智能预警';
+head.innerHTML+=nav(title,ib('enter:stats','stats','统计分析')+(k?ib('ruleHere','file','分级规则'):bellBtn()),isBusinessList()?'overview':'back')+
+`<div class="kpis">${scopeLabel.map((s,i)=>btn('scope:'+i,s+'<strong>'+counts[i]+'</strong>',i===scope?'on':'',s+'，'+(i===2?periodBase.from+' 至 '+periodBase.to+'，':'')+'共'+counts[i]+'条')).join('')}</div>`;
+let chips=selectedConditions(),f=!!(filter.q||filter.levels?.length||chips);
+$('categories').innerHTML=(k&&facets(k).length?`<div class="strip subcats" role="group" aria-label="${label(k)}预警分类">${['全部'+label(k),...facets(k)].map((s,i)=>btn('cat:'+i,'<span>'+s+'</span>',cat===i?'on':'').replace('<button ','<button aria-pressed="'+(cat===i)+'" ')).join('')}</div>`:'')+finder('alertQ',filter.q||'',k==='site'?'搜索人员、车牌、位置':'搜索预警、部位、来源单号','filter',f)+levelChoices()+chips;
+let items=listData(),summary='<span class="distCount" aria-live="polite">共 <strong>'+items.length+'</strong> 条</span>';
+let overview=!k&&!filter.q?panel('',row('<div class="distHeading"><h2>预警分布</h2>'+summary+'</div>'+btn('enter:rules','分级规则'+icon('right',14),'accent miniRule'),'between')+moduleGrid(items)):'';
+let bar='<div class="between listhead"><b>'+(overview?'预警列表':(f?'筛选结果':'预警列表')+summary)+'</b>'+btn('sortMenu',sortNames[sortIndex()]+icon('down',15),'accent sort8')+'</div>';
+let noResults=f?empty('暂无符合条件的预警','reset','清除筛选'):empty(scope===1?'该范围内暂无本人待办':'暂无符合条件的预警','all','查看全部预警');
 let extras=k==='device'?btn('fleet',icon('cam')+'设备台账与在线率'+icon('right',14),'pick accent'):'';
 let period=byStart()?btn('periodOpen',icon('clock',15)+(!filter.date&&!filter.from&&!filter.to?'不限日期':filter.date||[filter.from||'不限',filter.to||'不限'].join(' 至 '))+icon('down',15),'periodLink'):'';
-return period+overview+extras+filtersOn+bar+items.slice(0,take).map(e=>e.mod?businessCard(e):card(e)).join('')+(items.length>take?btn('load','加载更多','full mut'):items.length?'<div class="mid sub" style="padding:12px">已显示全部 '+items.length+' 条预警</div>':empty(scope===1?'该范围内暂无本人待办':'暂无符合条件的预警','all','查看全部预警'))
+return period+overview+extras+bar+items.slice(0,take).map(e=>e.mod?businessCard(e):card(e)).join('')+(items.length>take?btn('load','加载更多','full mut'):items.length?'<div class="mid sub" style="padding:12px">已显示全部 '+items.length+' 条预警</div>':noResults)
 }
 
+function savedPage(){
+let saved={...route,scroll:view.scrollTop,queryState:{scope,cat,filter:{...filter},take}};
+if(route.page==='list'){
+if(filter.biz)saved.queryState.filter.biz=[...filter.biz];
+if(filter.levels)saved.queryState.filter.levels=[...filter.levels];
+saved.categoryScroll=$('categories').scrollTop;
+saved.stripScroll=$('categories').querySelector('.subcats')?.scrollLeft||0;
+if(!route.domain)saved.overviewPeriod=period7?{...period7}:null
+}
+return saved
+}
 function drillList(k,s=0,g=0,f={}){
 hide();let replace=route.page==='list'&&!!route.domain;
-if(!replace)stack.push({...route,scroll:view.scrollTop,queryState:{scope,cat,filter:{...filter},take}});
+if(!replace)stack.push(savedPage());
 scope=s;cat=g;take=8;filter=f;route={page:'list',domain:k||'',sort:route.page==='list'?sortIndex():0};render()
 }
 function fieldGrid(e){return e.fields.map(([key,val])=>pair(key,val)).join('')}
@@ -859,7 +1019,10 @@ sheet(n,pair('设备编号',ref)+pair('设备类型',equipmentTypes[g-1])+pair('
 }
 
 const empty=(t,a,l)=>`<div class="empty">${icon('list',36)}${t}<br>${btn(a,l,'accent')}</div>`;
-function nav(t,r='',a='back'){return `<div class="nav">${ib(a,'back','返回')}<h1>${t}</h1><div class="row">${r}</div></div>`}
+function nav(t,r='',a='back'){
+let left=a==='overview'?btn('back',icon('back',21)+'总览','overviewBack','返回智能预警总览'):ib(a,'back','返回');
+return `<div class="nav">${left}<h1>${t}</h1><div class="row">${r}</div></div>`
+}
 
 function mapSvg(e){
 let [x,y]=[[119,58],[225,163],[183,126],[118,104]][e.unit%4];
@@ -1036,7 +1199,7 @@ let statsHead='<div class="statScope"><b>统计范围</b>'+scopeButton()+'</div>
 let current=panel('当前风险',blocks(status,'live7')+row(sub('截至 '+dt(asOf()))+btn(drill({},1),'我的待办 '+a.filter(allowed).length+icon('right',14),'accent'),'between'));
 let period=panel('',row('<h2>时段统计</h2>'+btn('periodOpen',(p.days===1?'今天':p.days?'近'+p.days+'天':'自定义')+icon('down',15),'accent'),'between')+btn('periodOpen',icon('clock',15)+p.from+' 至 '+p.to+icon('down',14),'periodLink')+
 blocks([['新增预警',recent.length,link({})],...changes],'events7')+sub('新增按首次触发时间统计，提级和恢复按变化时间各自按编号去重。人工消警单独统计。'));
-return statsHead+current+period+panel('当前未解除 · 级别分布',ranks(grades.slice(1).map((s,i)=>[s,live.filter(e=>e.l===i+1).length,drill({l:i+1},0),colors[i+1]])))+
+return statsHead+current+period+panel('当前未解除 · 级别分布',ranks(grades.slice(1).map((s,i)=>[s,live.filter(e=>e.l===i+1).length,drill({levels:[i+1]},0),colors[i+1]])))+
 panel('未解除时长分布',ranks(ageBands.map((t,i)=>[t,live.filter(e=>age7(e)===i).length,drill({age:i},0),['#32baa4','#4b89ff','#ffab24','#ea5352'][i]])))+
 panel('新增预警趋势',chart+sub(step===1?'按日统计，点击柱形查看明细。':'每 '+step+' 天一组，横轴为起始日。点击柱形查看明细。'))+
 (k==='progress'||part?'':panel('新增预警 · 业务分布',ranks(k?facets(k).map((s,i)=>[s,recent.filter(e=>e.g===i+1).length,drill({...p},2,i+1)]):keys.map(j=>[label(j),recent.filter(e=>domain(e)===j).length,link({module:j}),domains[j][2]]),'#1460ff')))+
@@ -1282,7 +1445,10 @@ const mainTabs=['home','tasks','contacts','profile'];
 const namesByPage={rules:'预警分级规则',fleet:'设备台账',home:'首页',news:'新闻公告',list:'智能预警',stats:'统计分析',messages:'消息中心',tasks:'待办',watch:'智能旁站',more:'更多应用',contacts:'通讯录',profile:'我的',article:'新闻详情',work:'旁站任务',module:'应用概览',assetInbox:'固定资产待办',asset:'固定资产任务',inventory:'现场盘点'};
 const taskCount=()=>model.data.filter(allowed).length;
 const countBadge=n=>n?`<span class="badge">${n>99?'99+':n}</span>`:'';
-const bellBtn=()=>btn('enter:messages',icon('bell',22)+countBadge(unread()),'iconbox','消息中心，未读'+unread()+'条');
+function bellBtn(){
+let n=unread();
+return btn('enter:messages',icon('bell',22)+(n?'<span class="unread-dot" aria-hidden="true"></span>':''),'iconbox',n?'消息中心，未读'+n+'条':'消息中心，暂无未读消息')
+}
 function bottom(){
 return `<div class="tabs global">${[['home','house'],['tasks','todo'],['create','plus'],['contacts','contacts'],['profile','person']].map(([k,ic])=>k==='create'?btn('create','<span>'+icon(ic,30)+'</span>','create','快捷入口'):btn('root:'+k,icon(ic,22)+namesByPage[k]+(k==='tasks'?countBadge(taskCount()+pendingWatch()+pendingAssets()):''),route.page===k?'on':'')).join('')}</div>`
 }
@@ -1296,14 +1462,16 @@ return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="${
 }
 function appButton(i){
 let [s,k,c,p]=apps[i];
-return btn(p?'enter:'+p:'module:'+i,`<span class="ico">${colorful(k,c)}${countBadge(i===2?taskCount():i===3?pendingWatch():i===16?pendingAssets():0)}</span>${s}`,'appicon').replace('<button ',route.page==='home'?'<button data-home-id="'+i+'" ':'<button ')
+return btn(p?'enter:'+p:'module:'+i,`<span class="ico">${colorful(k,c)}</span>${s}`,'appicon').replace('<button ',route.page==='home'?'<button data-home-id="'+i+'" ':'<button ')
 }
 const grid=ids=>`<div class="appgrid">${ids.map(appButton).join('')}</div>`;
 const sectionTitle=(t,a,l)=>`<div class="sectiontitle"><h2>${t}</h2>${btn(a,l+icon('right',15))}</div>`;
 const urgentItems=()=>model.data.filter(e=>open(e)&&e.l<=2).sort(order);
 function urgent(){
-let a=urgentItems(),e=a[0];if(!e)return '';
-return `<div class="urgentbar ${e.l===2?'orange':''}">${btn('detail:'+e.id,icon('sos',17)+'<b>'+e.title+'</b><span>'+position(e)+'</span>','grow')+btn('urgent','共'+a.length+'条'+icon('right',13),'morecount')}</div>`
+let e=urgentItems()[0];if(!e)return '';
+let event=btn('detail:'+e.id,icon('sos',17)+'<b>'+esc(e.title)+'</b><span>'+esc(position(e))+'</span>','grow','查看预警详情，'+e.title+'，'+position(e));
+let more=btn('urgent','高等级预警'+icon('right',13),'more-alerts','高等级预警，查看Ⅰ、Ⅱ级未解除预警');
+return `<div class="urgentbar ${e.l===2?'orange':''}">${event+more}</div>`
 }
 function home(){
 return `<div class="project-cover" role="banner" aria-label="华电福泉坪上抽水蓄能电站">${bellBtn()}</div>
@@ -1702,7 +1870,7 @@ if(p==='list'&&take<listData().length&&view.scrollHeight<=view.clientHeight){tak
 }
 function go(page,id){
 if(mainTabs.includes(route.page))rootPositions[route.page]=view.scrollTop;
-stack.push({...route,scroll:view.scrollTop,queryState:{scope,cat,filter:{...filter},take}});route={page,id,domain:['stats','rules'].includes(page)?route.domain:'',part:page==='stats'&&route.domain!=='device'?cat:0};render()
+stack.push(savedPage());route={page,id,domain:['stats','rules'].includes(page)?route.domain:'',part:page==='stats'&&route.domain!=='device'?cat:0};render()
 }
 function back(){
 if(layoutDraft){
@@ -1710,7 +1878,23 @@ if(layoutChanged())return confirmBox('放弃本次修改？','退出后将保留
 return closeLayout()
 }
 if(dirty)return confirmBox('放弃未保存的内容？','本次填写的内容尚未保存，离开后将丢失。','discard','放弃并返回');
-form=null;route=stack.pop()||{page:'home'};if(route.queryState)({scope,cat,filter,take}=route.queryState);render(route.scroll||0)
+form=null;
+if(isBusinessList()){
+// 从其他应用直接进入专项时没有总览快照，建立默认总览并以首页为上一级。
+let parent=stack.at(-1);
+if(parent?.page!=='list'||parent.domain)return jump('list');
+period7=parent.overviewPeriod??null
+}else if(route.page==='list'&&!route.domain&&['more','module'].includes(stack.at(-1)?.page)){
+return tab('home')
+}
+route=stack.pop()||{page:'home'};
+if(route.queryState)({scope,cat,filter,take}=route.queryState);
+render(route.scroll||0);
+if(route.page==='list'){
+$('categories').scrollTop=route.categoryScroll||0;
+let strip=$('categories').querySelector('.subcats');
+if(strip)strip.scrollLeft=route.stripScroll||0
+}
 }
 function tab(p){
 if(mainTabs.includes(route.page))rootPositions[route.page]=view.scrollTop;
@@ -1724,7 +1908,7 @@ const resolvedState=st=>['已解除','已消警','已恢复 · 已解除','已�
 const quickDates8=[[0,'不限'],[1,'今天'],[7,'近7天'],[14,'近14天'],[30,'近30天'],[-1,'自定义']];
 function filters(search=false){
 let initial=filter.date||filter.from||filter.to;
-temp={...filter,biz:route.domain?[route.domain]:[...(filter.biz||[])],from:filter.date||filter.from||'',to:filter.date||filter.to||'',period:initial?(filter.days||-1):0};
+temp={...filter,levels:[...(filter.levels||[])],biz:route.domain?[route.domain]:[...(filter.biz||[])],from:filter.date||filter.from||'',to:filter.date||filter.to||'',period:initial?(filter.days||-1):0};
 delete temp.date;
 sheet('筛选预警','<div id="fields8"></div>'+actions(btn('filterReset','重置')+btn('apply','确定','primary wide')));
 overlay.querySelector('.sheet').classList.add('filter8');
@@ -1756,7 +1940,7 @@ if(temp.unit&&!available.some(([i])=>i===+temp.unit))temp.unit='';
 const opt=(action,t,on,cls='')=>btn(action,t,(on?'on ':'')+cls).replace('<button ','<button aria-pressed="'+!!on+'" ');
 box.innerHTML='<div class="field">业务类型<small>可多选</small></div><div class="opts8 business8">'+
 ['',...keys].map(k=>opt('biz8:'+(k||'all'),k?label(k):'全部',k?temp.biz.includes(k):!temp.biz.length)).join('')+'</div>'+
-'<div class="field">预警级别</div><div class="opts8">'+grades.map((t,i)=>opt('grade:'+i,i?'<i style="background:'+colors[i]+'"></i>'+t:'全部',+(temp.l||0)===i)).join('')+'</div>'+
+'<div class="field">'+(draftQuery().s===2&&!temp.move?'预警级别（首次触发）':'预警级别')+'<small>可多选</small></div><div class="opts8 gradeChoices">'+grades.map((t,i)=>opt('grade:'+i,i?'<i style="background:'+colors[i]+'"></i>'+gradeName(i):'全部',i?temp.levels.includes(i):!temp.levels.length)).join('')+'</div>'+
 '<div class="field">处理或恢复状态</div><div class="opts8">'+['',...states].map((t,i)=>opt('status8:'+i,esc(t)||'全部',(temp.st||'')===t,t.length>6?'long8':'')).join('')+'</div>'+
 (resolvedState(temp.st)&&scope!==2?'<div class="hint8">已解除或已恢复的记录将在“按触发时间”中显示</div>':'')+
 '<div class="field">'+(temp.move?'状态变化日期':'首次触发日期')+'</div><div class="opts8">'+quickDates8.map(([n,t])=>opt('dates8:'+n,t,temp.period===n)).join('')+'</div>'+
@@ -1780,8 +1964,9 @@ route.domain=k;scope=s;cat=g;filter=f;take=8;route.sort=sortIndex();hide();rende
 }
 function roleSheet(){sheet('切换角色',roles.map((t,i)=>btn('setrole:'+i,t+(i===role?icon('check'):''),'pick '+(i===role?'accent':''))).join(''))}
 function help(){sheet('使用说明',`
+<h3>首页提醒</h3><p>铃铛上的红点表示有未读消息，点开消息中心可查看数量。底部“待办”显示智能预警、智能旁站和固定资产中需要本人办理的任务总数。阅读消息不会减少待办。风险提示条优先显示待处理的 SOS，点左侧查看事件详情，点“高等级预警”查看Ⅰ、Ⅱ级未解除预警。</p><div class="divider"></div>
 <h3>待办</h3><p>待我处理只显示当前需要本人办理的任务。本人已操作、流程未结束的任务列入我已处理，退回重办后回到待我处理。已办结显示本人参与的已结束任务。任务时间取预警最近办理时间或触发时间、旁站任务时间、资产任务最近办理或发起时间。固定资产可按名称或编号检索，盘点时核对资产卡片，添加现状照片并填写结果。</p><div class="divider"></div>
-<h3>预警总览</h3><p>点击业务名称查看预警列表。“按触发时间”显示首次触发级别，“当前未解除”显示当前级别或恢复前级别。历史预警保留触发时的判定依据。安全监测由配置管理员跟踪、复核，环境监测由现场复核人复核。配置管理员可查看送达回执，其他角色只显示本人消息。</p><div class="divider"></div>
+<h3>预警分布与筛选</h3><p>顶部显示当前业务范围内的总量。点“高等级”查看Ⅰ、Ⅱ级预警。点“自定义”可多选级别，确认前可查看匹配条数。点右侧已选组合可重新选择，点“全部级别”仅取消级别限制。右上角“筛选”与快捷栏同步。业务、单位等条件可点标签移除。切换到“我的待办”或“按触发时间”时取消首页带入的高等级限制。在预警分布中点业务名称进入专项。点左上角“总览”可回到进入前的筛选结果和列表位置，点中间标题可直接切换专项。“全部质量”等分类仅显示当前专项的全部子类。“按触发时间”显示首次触发级别，“当前未解除”显示当前级别或恢复前级别。历史预警保留触发时的判定依据。安全监测由配置管理员跟踪、复核，环境监测由现场复核人复核。配置管理员可查看送达回执，其他角色只显示本人消息。</p><div class="divider"></div>
 <h3>首页与公告</h3><p>点击应用区下方的箭头可展开或收起应用。在首页顶部，也可以在应用区下滑展开、上滑收起。长按应用约半秒即可拖动排序，也可进入“更多应用”后点击“管理应用”。点击红色减号移除，点击蓝色加号添加。选择收起时显示的行数，点击“完成”或“保存”生效。移除的应用仍可在“更多应用”中打开。点击新闻公告右侧的“查看更多”，可检索标题或正文。</p><div class="divider"></div><h3>人工处置</h3><p>处理人填写措施并提交审核。审批人在“我的待办”中审核，退回后由处理人补充并重新提交。</p><div class="divider"></div>
 <h3>预警解除</h3><p>质量、进度和智能建造预警由来源业务确认解除。安全监测支持跟踪和现场复核。环境监测数据中断期间不判定恢复。设备恢复有效通信后自动消警。</p><div class="divider"></div>
 <h3>数据保存</h3><p>办理记录和附件保存在当前浏览器，存储不可用时仅本次有效。</p>
@@ -1969,7 +2154,7 @@ if(!ex||!b||route.page!=='home'||layoutDraft)return;
 model.expandedByRole??={};let expanded=model.expandedByRole[role]=!model.expandedByRole[role];
 ex.inert=!expanded;ex.classList.toggle('show',expanded);b.setAttribute('aria-expanded',String(expanded));b.setAttribute('aria-label',expanded?'收起应用':'展开应用');await save();return}
 
-case 'urgent':return drillList('',0,0,{urgent:true});
+case 'urgent':return drillList('',0,0,{levels:[1,2],quickHigh:true});
 case 'watchType':route.which=i;return render();
 case 'work':hide();return go('work',i);
 case 'taskType':route.type=i;return render();
@@ -2026,20 +2211,33 @@ case 'cat':cat=i;take=8;return render();
 case 'tab':return tab(v);
 case 'all':scope=2;route.sort=sortIndex();cat=0;filter={...currentPeriod()};take=8;return render();
 case 'drill':{let d=drills[i],{module,...f}=d.f;return drillList(module||route.domain,d.s,d.g||route.part||0,f)}
+case 'levelChoice':
+if(v==='custom')return openLevelSheet();
+return v==='high'?setListLevels([1,2],true):setListLevels([]);
+case 'pickLevel':temp.levels=toggleGrade(temp.levels,i);return previewLevels();
+case 'resetLevels':temp.levels=[];return previewLevels();
+case 'applyLevels':{
+let levels=normalizedLevels(temp.levels);
+hide();
+if(levels.join()!==(filter.levels||[]).join())setListLevels(levels);
+return}
+case 'dropCondition':return removeCondition(v,w);
 case 'search':return filters(true);
 case 'filter':return filters();
 case 'biz8':{
 let selected=new Set(temp.biz);
 if(v==='all')selected.clear();else if(selected.has(v))selected.delete(v);else selected.add(v);
 temp.biz=selected.size===keys.length?[]:keys.filter(k=>selected.has(k));return paintFilter()}
-case 'grade':temp.l=i||'';return paintFilter();
-case 'status8':temp.st=overlay.querySelector('[data-a="status8:'+i+'"]').dataset.state;return paintFilter();
+case 'grade':
+temp.levels=normalizedLevels(toggleGrade(temp.levels,i));
+delete temp.quickHigh;return paintFilter();
+case 'status8':temp.st=overlay.querySelector('[data-a="status8:'+i+'"]').dataset.state;if(temp.quickHigh&&scope!==2&&resolvedState(temp.st)){temp.levels=[];delete temp.quickHigh}return paintFilter();
 case 'dates8':{
 temp.period=i;
 if(i>0)Object.assign(temp,periods(i));
 if(!i)Object.assign(temp,{from:'',to:'',days:0});
 paintFilter();if(i===-1)$('from').scrollIntoView({block:'nearest'});return}
-case 'filterReset':temp={biz:route.domain?[route.domain]:[],period:0};$('fields8').scrollTop=0;return paintFilter();
+case 'filterReset':temp={levels:[],biz:route.domain?[route.domain]:[],period:0};$('fields8').scrollTop=0;return paintFilter();
 case 'reset':hide();filter=scope===2?{...currentPeriod()}:{};take=8;return render();
 case 'apply':return applyFilter();
 case 'load':take+=8;return render(scroll);
@@ -2083,7 +2281,7 @@ if(!$('light').hidden&&!$('light').contains(b))return;
 dispatch(b.dataset.a)
 });
 document.addEventListener('keydown',ev=>{
-if(ev.key==='Escape'){if(!$('light').hidden)closeLight();else if(!overlay.hidden)overlay.querySelector('[data-a="hide"]').click();else if(route.page!=='list')back()}
+if(ev.key==='Escape'){if(!$('light').hidden)closeLight();else if(!overlay.hidden)overlay.querySelector('[data-a="hide"]').click();else if(route.page!=='list'||route.domain)back()}
 if(ev.key==='Enter'&&ev.target.id==='q')dispatch('apply');
 if(ev.key==='Enter'&&ev.target.tagName==='ARTICLE')dispatch(ev.target.dataset.a)
 });
