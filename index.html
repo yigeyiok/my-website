@@ -4,7 +4,7 @@
   <meta charset="utf-8" data-page-node-id="0y1DAamyv4hABsy4MeskaR">
   <meta name="viewport" content="width=device-width,initial-scale=1" data-page-node-id="pGJJyjBt8IsAj3QYTtrHQR">
   <meta name="color-scheme" content="light" data-page-node-id="CVKPXimIRBMCvy4SAPK5bY">
-<title>智能预警 · x76 · 坪上抽水蓄能电站</title>
+<title>智能预警 · x77 · 坪上抽水蓄能电站</title>
   <style id="alertStyles">
     :root {--soft:#f7f8fa}
     *,*::before,*::after {box-sizing:border-box}
@@ -3658,6 +3658,27 @@ body.has-business-tabs {
   .rules-table .rule-state {display:flex;align-items:center;gap:8px}
   .rules-table .rule-state .validity {margin:0}
 }
+#alertWorkspace #eventRules {width:min(960px,94vw);max-height:calc(100dvh - 48px);box-shadow:0 8px 20px #0002}
+#eventRules[open]{display:flex;flex-direction:column;overflow:hidden}
+#eventRules .work-head,#eventRules .work-foot{flex:none}
+#eventRules .work-head h2{margin:0}
+#eventRules .work-main{overflow:auto;overscroll-behavior:contain;padding:16px 24px 24px;font-size:14px;line-height:22px}
+#eventRules .er-object{font-size:16px;font-weight:600;color:#1d2b46}
+#eventRules .er-meta,#eventRules .er-ref{color:#64748b;font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+#eventRules .er-snapshot{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:#f6f8fc;border-radius:4px;padding:12px 16px;margin-top:16px}
+#eventRules .er-snapshot strong{font-weight:600;color:#233957}
+#eventRules .er-change{margin:8px 0 0;color:#995200}
+#eventRules .er-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px}
+#eventRules .er-title b{color:#1d2b46;font-weight:600}
+#eventRules .er-title span{font-size:13px;color:#64748b}
+#eventRules .er-grid{overflow:auto}
+#eventRules .station-grid{min-width:640px}
+#eventRules .station-grid :is(th,td){text-align:left;box-shadow:none;position:static;overflow-wrap:anywhere}
+#eventRules .station-grid .er-match td{background:#edf4ff}
+#eventRules .er-match td:first-child{box-shadow:inset 3px 0 #1460ff}
+#eventRules .er-mark{display:block;font-size:12px;color:#1357cf;line-height:20px}
+#eventRules .er-empty{padding:24px;background:#f7f9fc;text-align:center;color:#64748b}
+#eventRules .work-foot .er-ref{margin:0 auto 0 0}
 #alertWorkspace #rulesDialog {width:min(1160px,calc(100vw - 64px));max-height:calc(100dvh - 64px)}
 #rulesDialog[open] {display:flex;flex-direction:column;overflow:hidden}
 #rulesDialog .work-head,#rulesDialog .work-foot {flex:none}
@@ -4341,7 +4362,7 @@ body.empty-workspace{--tabs:0px}
     #monitorWork button:focus-visible{outline:2px solid #0058d8;outline-offset:2px}
     #monitorWork [hidden]{display:none!important}
     .flow-actions .mw-tools{margin-left:auto;display:flex;gap:8px}
-    #monitorBody .flow-card .flow-slots:not(:has(details[open])){grid-template-columns:repeat(5,minmax(0,1fr));gap:0 12px}
+    #monitorBody .flow-card .flow-slots:not(:has(details[open])){grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
     #monitorBody .flow-slots summary{white-space:nowrap}
     #monitorBody .flow-slots summary span{padding-left:5px}
     .flow-badge.recovering{color:#0058d8}.flow-badge.recovering:before{background:#0058d8}
@@ -4651,6 +4672,15 @@ body.empty-workspace{--tabs:0px}
       </form>
     </dialog>
     <dialog id="businessDialog" class="work-dialog" aria-labelledby="dialogHeadline" data-page-node-id="q6URF2LYZJzR1yfkWyNyGM"></dialog>
+    <dialog id="eventRules" class="work-dialog" aria-labelledby="eventRulesTitle">
+      <div class="work-head"><h2 id="eventRulesTitle" class="section-name"></h2>
+        <button class="work-close" type="button" autofocus aria-label="关闭预警规则" data-dismiss>×</button>
+      </div>
+      <div class="work-main" id="eventRulesBody"></div>
+      <div class="work-foot"><span class="er-ref">只读 · 触发记录不随现行规则变化</span>
+        <button type="button" class="btn btn-primary" data-dismiss>关闭</button>
+      </div>
+    </dialog>
     <dialog class="work-dialog" id="drillPicker" aria-labelledby="drillTitle" data-page-node-id="JY4bQt9F2pinzrzCjYvgNe">
       <div class="work-head" data-page-node-id="zCirfRMOwCWCMCsodkTMar"><h2 class="section-name" id="drillTitle" data-page-node-id="uYMAdwacIrLlU03WtDwQGx">选择专项</h2><button type="button" class="work-close" data-dismiss aria-label="关闭" data-page-node-id="91lDueDyX9HCKJvVToHOlv">×</button></div>
       <p id="drillRange" data-page-node-id="GzP8kZTz6LQX7rDeUACZVw"></p>
@@ -4839,9 +4869,6 @@ body.empty-workspace{--tabs:0px}
               </div>
               <div id="alarmPersonActions" class="action-group" data-page-node-id="6YpCgfMwAttA9hNVRs0atk">
                 <span class="save-state" id="routesSaveState" aria-live="polite" data-page-node-id="tDfm2w8S18ncaDf4d1bDfg"></span>
-                <button class="btn" onclick="openRouteTestModal()" data-page-node-id="s1ZqadvBE8K4YHyU4mP3tg">模拟推送校验</button>
-                <button class="btn" onclick="openCopyPartModal()" data-page-node-id="6GyTSz5AHLeL2yV49amhxY">复制部位分工</button>
-                <button class="btn" onclick="requestResetDefaultRecipients()" data-page-node-id="5DCYbMaNaOt3qYpxr7etWo">恢复默认分工</button>
                 <button class="btn btn-primary" onclick="saveRecipientConfig()" data-page-node-id="iHZYwpPoeqeBy9tFYkA8eH">保存责任与接收人</button>
               </div>
             </div>
@@ -4899,7 +4926,6 @@ body.empty-workspace{--tabs:0px}
                       <button class="sub-pill" id="viewModeAllBtn" style="height:26px;padding:0 12px;font-size:12px;" onclick="switchPartMatrixView('all')" data-page-node-id="UBzq7jhDzOYYRy6IU4wNKt">全部部位展开总览</button>
                     </div>
                     <span class="level-tier-count" id="partSummaryBadge" data-page-node-id="hGH5fSGnlS6visf5gztvRb">4 个工程部位</span>
-                    <button class="btn" onclick="openAddEngPartModal()" data-page-node-id="fZWkfFhwGC7RcuINpgE9kM">＋ 新增工程部位</button>
                   </div>
                 </div>
 
@@ -13591,6 +13617,9 @@ Critical layout FOUR columns and THREE rows, all 12 cells the same size. Rectang
     let hazardController=null;
     roleChoice.value='viewer';
     const rulesDialog=el('rulesDialog');
+    function eventRuleEntry(id,link=false){
+      return `<button type="button" class="${link?'mini-link':'btn'}" aria-haspopup="dialog" aria-controls="eventRules" data-event-rules="${esc(id)}">${link?'':icon('list')}查看预警规则${link?' '+icon('right'):''}</button>`;
+    }
     function ruleEntry(key,detail=false,eventId='',point='') {
       const style=detail==='link'?'mini-link':'btn';
       const caption=(detail?'查看':'')+(admin?'预警配置':'预警规则');
@@ -15945,7 +15974,7 @@ function syncEventIndex(redraw=false) {
         <div class="section-head"><h1 class="section-name">预警详情</h1>${pill(event.level)}</div>
         <h2>${esc(event.title)}</h2>
         ${businessDetailFields(event)}
-        ${event.unitId?'<a class="mini-link" href="#equipment">进入设备状态预警 '+icon('right')+'</a>':ruleEntry(event.page.key,'link')}
+        ${event.unitId?'<a class="mini-link" href="#equipment">进入设备状态预警 '+icon('right')+'</a>':eventRuleEntry(event.id,true)}
       </section>`;
     }
     const businessDialog=el('businessDialog');
@@ -15957,7 +15986,7 @@ function syncEventIndex(redraw=false) {
           ${businessDetailFields(item)}
         </div>
         <div class="work-foot">
-          ${item.unitId?'<a class="btn" href="#equipment">'+icon('equipment')+'进入设备状态预警</a>':ruleEntry(item.page.key,true)}
+          ${item.unitId?'<a class="btn" href="#equipment">'+icon('equipment')+'进入设备状态预警</a>':eventRuleEntry(item.id)}
           <button type="button" class="btn btn-primary" data-dismiss><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>关闭</button>
         </div>`;
       businessDialog.showModal();
@@ -16369,7 +16398,7 @@ function syncEventIndex(redraw=false) {
       ${field('首次触发时间',p.at)}${field('首次触发值',val(p.first))}${field('首次触发级别',gradeTitle(p.initial))}${field('触发阈值',p.threshold)}
       ${field('最新监测时间',p.latestTime)}${field('最新监测值',val(p.latest),'flow-now')}${field(p.end?'恢复前级别':'当前预警级别',gradeTitle(p.level))}${field('期间最高预警级别',gradeTitle(p.peak))}
       ${field('恢复时间',p.end||'尚未恢复')}${field('期间最大值',val(p.max))}${field('期间最小值',val(p.min))}${field('持续时长',durationOf(p))}
-      </div><div class="flow-slots">${readings+updates+notices}${p.scope==='monitor'?mwHistory(p,'track')+mwHistory(p,'review'):''}</div>
+      </div><div class="flow-slots">${updates+notices}${p.scope==='monitor'?mwHistory(p,'track')+mwHistory(p,'review'):''}</div>
       <div class="flow-actions">
       ${p.scope==='monitor'?`${mwStatusText(p)}<span class="mw-tools">${mwButtons(p)}</span>`:released?`现场复核已解除　${esc(released.time)} · ${esc(released.operator)} · ${esc(released.note)}`:
         needsReview(p)?'读数已恢复，重复通知已停止。现场风险待复核。'+(admin?`<button type="button" data-review-id="${esc(p.id)}">现场复核</button>`:''):
@@ -16408,7 +16437,7 @@ function syncEventIndex(redraw=false) {
         <small>${r.point} · ${r.component} · ${r.metric}</small></div>
         <div class="hero-cell"><small>首次触发值</small><strong class="num">${n(numberAt(e))} <small>${u}</small></strong></div>
         <div class="hero-cell"><small>触发时阈值</small><strong class="hero-rule">${esc(condition(r,r.metric))} ${u}</strong>
-          ${ruleEntry('monitor','link',e.id,r.point)}</div></section>`;
+          ${eventRuleEntry(e.id,true)}</div></section>`;
     }
     function metricBasis(e) {
       const r=ruleOf(e),u=metricUnit(r),v=numberAt(e);
@@ -16724,7 +16753,7 @@ el('settingsReturn').hidden = !child;
         el('settingsReturnLabel').textContent = label;
       }
       const title = isDetail ? '预警详情' : route.view==='configure' ? '预警配置' : page?.label || section.label;
-    document.title = (empty?'智能预警':title)+' · x76'+(section.tabs?' · '+section.label:'')+' · 坪上抽水蓄能电站';
+    document.title = (empty?'智能预警':title)+' · x77'+(section.tabs?' · '+section.label:'')+' · 坪上抽水蓄能电站';
     }
     el('sectionTabs').addEventListener('click', e=>{
       const btn=e.target.closest('[data-close-tab]');
@@ -16845,6 +16874,7 @@ el('settingsReturn').hidden = !child;
 
     function navigate(first=false) {
     if(el('eqSetup').open)el('eqSetup').close();
+    if(el('eventRules').open)el('eventRules').close();
     if(rulesDialog.open)rulesDialog.close();
     if(picker.open)picker.close();
     hideNativePreview();
@@ -17238,6 +17268,10 @@ el('settingsReturn').hidden = !child;
       if(target.matches('#recentAlerts a')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!el('alertWorkspace').hidden){
         const item=eventById.get(target.hash.split('/')[1]);
         if(item&&(item.unitId||item.page.key==='hazard'||['site','quality','progress'].includes(item.page.group.id))){event.preventDefault();openEvent(item,target);return}
+      }
+      if (target.hasAttribute('data-event-rules')) {
+        openEventRules(target.dataset.eventRules);
+        return;
       }
       if (target.hasAttribute('data-read-rules')) {
         event.preventDefault();
@@ -24585,6 +24619,71 @@ return false;
     const readPicks={levels:new Set(),category:''};
     const pausedDeviceRules=new Set(gradeState.disabled);
     let reader=null;
+    // 从详情核对触发快照与当前配置，不切换路由，不改变列表和父弹窗的状态。
+    function openEventRules(id){
+      const item=eventById.get(id),dialog=el('eventRules'),body=el('eventRulesBody');
+      if(!item||dialog.open)return;
+      const key=item.page.key;
+      const title={monitor:'测点预警规则',hydro:'水雨情预警规则',rolling:'智能碾压预警规则',grouting:'智能灌浆预警规则'}[key];
+      if(!title)return;
+      let name,meta,trigger,columns,rows,warning='',reference='';
+      if(key==='monitor'){
+        const alarm=alarms.get(id),r=ruleOf(alarm);
+        name=r.name+' · '+r.point;
+        meta=[parts[r.part],r.category,r.component].join(' / ');
+        trigger=condition(r,r.metric)+' '+metricUnit(r);
+        columns=[['监测指标',18],['触发条件',31],['预警级别',22],['生效时段',29]];
+        const current=rules.filter(rule=>getPoint(rule.pointId).code===r.point&&validityOf(rule)==='active');
+        const original=current.find(rule=>String(rule.id)===String(alarm.rule));
+        const same=original&&original.metric===r.metric&&original.levelId===r.level&&
+          original.operator===r.op&&(r.lo==null||Number(original.lower)===r.lo)&&
+          (r.hi==null||Number(original.upper)===r.hi)&&
+          original.startDate===r.from&&original.endDate===r.to;
+        if(!original)warning='触发时的规则已失效、停用或删除，当前生效规则不再包含该条。';
+        else if(!same)warning='触发后该规则已调整。下方标记的是现行配置，历史判定以触发时的记录为准。';
+        const choices=JSON.parse(savedAlertState.levels);
+        rows=current.map(rule=>{
+          const point=getPoint(rule.pointId);
+          const expr=buildConditionPreview(rule.metric,rule.operator,rule.lower,rule.upper,point.unit).text;
+          const level=choices.find(v=>v.id===rule.levelId);
+          const tag=level?`<span class="pill" style="--signal:${esc(level.color)};--tone:${levelInk[level.id]};--tint:${esc(level.color)}14;--edge:${esc(level.color)}3d">${esc(level.name)}</span>`:pill(rule.levelId);
+          const docs=admin&&rule.files.length?`<div class="er-ref">${esc(rule.docNo||rule.files.map(f=>f.name).join('、'))}</div>`:'';
+          if(docs)columns[3][0]='生效时段 / 依据文件';
+          return {mark:rule===original?(same?'本次触发':'规则已调整'):'',
+            cells:[esc(rule.metric),esc(expr),tag,esc((rule.startDate||'不限')+' 至 '+(rule.endDate||'长期'))+docs]};
+        });
+      }else{
+        name=item.title;
+        meta=item.part+' / '+item.source;
+        trigger=triggerText[item.title]||item.basis;
+        const hydro=key==='hydro',weather=item.gradeKey.startsWith('weather');
+        const type=hydro?(weather?'外部气象预警':item.title.includes('雨')?'降雨监测':'水位监测'):item.title;
+        columns=[[hydro?'监测类型':'预警类型',23],['触发条件',52],['预警级别',25]];
+        const applicable=ruleList(key).filter(rule=>hydro?
+          rule.id.startsWith(weather?'weather':'hydro'):rule.id===item.gradeKey);
+        rows=applicable.map(rule=>{
+          const level=currentGrade(rule.id),match=rule.id===item.gradeKey;
+          if(match&&level!==item.level)warning='本次触发后预警级别已调整。下表显示现行级别，历史预警级别保持不变。';
+          const text=hydro?rule.condition:triggerText[item.title]||rule.condition;
+          return {mark:match?(level===item.level?'本次触发':'级别已调整'):'',
+            cells:[esc(type),esc(text),riskPill(level)]};
+        });
+        if(!rows.some(row=>row.mark))warning='触发时的规则已不在现行配置中。';
+        if(!weather)reference=hydro?'具体限值以监测站适用的水雨情专项标准为准。':'具体控制参数以'+item.source+'的工艺设置为准。';
+      }
+      const table=rows.length?`<div class="er-grid"><table class="station-grid" aria-label="当前生效规则">
+        <thead><tr>${columns.map(([label,width])=>`<th scope="col" style="width:${width}%">${label}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(row=>`<tr class="${row.mark?'er-match':''}">${row.cells.map((cell,i)=>`<td>${cell}${!i&&row.mark?`<span class="er-mark">${row.mark}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`:'<div class="er-empty">当前没有适用的生效规则</div>';
+      el('eventRulesTitle').textContent=title;
+      body.innerHTML=`<div class="er-object">${esc(name)}</div><div class="er-meta">${esc(meta)}</div>
+        <div class="er-snapshot"><strong>触发时规则</strong>${pill(item.level)}<span>${esc(trigger)}</span><span class="er-ref">${esc(item.at)} · ${esc(id)}</span></div>
+        ${warning?`<p class="er-change">${esc(warning)}</p>`:''}
+        <div class="er-title"><b>当前生效规则</b><span>${ruleDay} · 共 ${rows.length} 条</span></div>
+        ${table}${reference?`<div class="er-ref">${esc(reference)}</div>`:''}`;
+      dialog.showModal();
+      body.scrollTop=0;
+    }
     function monitoringRows(){
       return rules.filter(r=>validityOf(r)==='active').map(r=>{
         const p=getPoint(r.pointId);
